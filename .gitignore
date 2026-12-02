@@ -1,0 +1,37 @@
+# Excluded local source folders (kept local, never pushed)
+Research_paper/
+research_paper/
+Details/
+details/
+Datasets/
+datasets/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Raw / large runtime data & document storage
+data/raw/
+storage/documents/*
+!storage/documents/.keep
+storage/quarantine/*
+!storage/quarantine/.keep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node.js / Next.js
+node_modules/
+.next/
+dist/
+build/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

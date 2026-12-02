@@ -1,0 +1,1200 @@
+openapi: 3.0.3
+info:
+  title: BhuVistara Prototype API
+  version: 0.1.0
+  description: |
+    Contract between the five components (C1-C5) and the web frontend of the
+    BhuVistara prototype (Andhra Pradesh only). The source of truth for parallel work:
+    frontend builds against `npx @stoplight/prism-cli mock api_contract.yaml`,
+    each backend router must return payloads that validate against these schemas.
+    Owner of this file: Ria (integration lead). Changes go through a PR reviewed by
+    the provider AND at least one consumer of the changed endpoint.
+    `x-provider` = person accountable for the content/logic; `x-runs-in` = which service
+    answers; `x-consumers` = who calls it.
+    Runtime split: the public API is a Node.js (Express, JavaScript) backend on :8000.
+    It serves C1/C3/C4 from PostgreSQL views/tables (routes written by Ria) and proxies
+    /search/* and /projections/* to the internal Python FastAPI AI service (ai:8001).
+    /internal/* exists only on the AI service and is never proxied to the browser.
+    Research demo, not legal advice. Example numbers are illustrative unless noted.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: docker compose
+  - url: http://127.0.0.1:4010
+    description: Prism mock
+  - url: http://ai:8001
+    description: internal Python AI service (compose network only; serves /search, /projections, /internal)
+tags:
+  - name: system
+  - name: C1-repository
+  - name: C2-search
+  - name: C3-indicators
+  - name: C4-geo
+  - name: C5-projections
+  - name: internal
+
+paths:
+  /health:
+    get:
+      tags: [system]
+      operationId: getHealth
+      summary: Liveness of api, db, qdrant, llm
+      x-provider: Ria
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'docker-healthcheck'
+        - 'Playwright smoke test'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+              example: { status: ok, db: ok, qdrant: ok, llm: ok, data_version: "2026-12-03" }
+
+  # ---------------------------------------------------------------- C1
+  /repository/datasets:
+    get:
+      tags: [C1-repository]
+      operationId: listDatasets
+      summary: List catalogued datasets with provenance
+      x-provider: Sawan
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Repository page)'
+      parameters:
+        - { name: component, in: query, schema: { type: string, enum: [C1, C2, C3, C4, C5] } }
+        - { name: q, in: query, schema: { type: string } }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          total: { type: integer }
+                          items: { type: array, items: { $ref: "#/components/schemas/Dataset" } }
+              example:
+                data:
+                  total: 1
+                  items:
+                    - dataset_id: ds_ap_lus_ninefold
+                      title: AP district nine-fold land use statistics
+                      source_id: des_ndap
+                      format: csv
+                      row_count: 364
+                      spatial_coverage: "AP, 13 districts (2014-2021), 26 districts (2022-2023)"
+                      temporal_coverage: "1998-2023 (served: 2014-2023)"
+                      as_of_date: "2023-06-30"
+                      as_of_basis: published
+                      retrieved_at: "2026-12-01"
+                      licence: to-verify
+                      pii_status: none
+                      sha256: "e3b0c442..."
+                      quality_flags: { split_break_pre_2014: true, nan_cells: 2 }
+                      component_tags: [C3, C5]
+                meta: { as_of: "2026-12-03", sources: [], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail: { banner: null, warnings: [], abstained: false }
+
+  /repository/datasets/{dataset_id}:
+    get:
+      tags: [C1-repository]
+      operationId: getDataset
+      x-provider: Sawan
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (dataset detail, source links from C3/C4 meta)'
+      parameters:
+        - { name: dataset_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        allOf:
+                          - $ref: "#/components/schemas/Dataset"
+                          - type: object
+                            properties:
+                              cleaning_log: { type: string }
+                              source: { $ref: "#/components/schemas/Source" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /repository/documents:
+    get:
+      tags: [C1-repository]
+      operationId: listDocuments
+      summary: List RAG-corpus documents with legal validity metadata
+      x-provider: Sawan
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Repository page)'
+      parameters:
+        - { name: doc_type, in: query, schema: { $ref: "#/components/schemas/DocType" } }
+        - { name: jurisdiction, in: query, schema: { $ref: "#/components/schemas/Jurisdiction" } }
+        - { name: q, in: query, schema: { type: string } }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          total: { type: integer }
+                          items: { type: array, items: { $ref: "#/components/schemas/Document" } }
+              example:
+                data:
+                  total: 1
+                  items:
+                    - doc_id: act_ap_assigned_lands_1977
+                      title: "Andhra Pradesh Assigned Lands (Prohibition of Transfers) Act, 1977"
+                      doc_type: act
+                      jurisdiction: AP
+                      year: 1977
+                      effective_from: null
+                      legal_status: amended
+                      status_checked_on: "2026-12-03"
+                      pages: 35
+                      ocr_pages: [16, 17, 18]
+                      language: en
+                      source_url: "https://www.indiacode.nic.in/"
+                      licence: public-statute
+                      corpus_tier: must
+                meta: { as_of: "2026-12-03", sources: [], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail: { banner: null, warnings: [], abstained: false }
+
+  /repository/documents/{doc_id}:
+    get:
+      tags: [C1-repository]
+      operationId: getDocument
+      x-provider: Sawan
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (citation popover)'
+      parameters:
+        - { name: doc_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Document" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /repository/documents/{doc_id}/file:
+    get:
+      tags: [C1-repository]
+      operationId: getDocumentFile
+      summary: Stream the stored original PDF (frontend appends #page=N)
+      x-provider: Sawan
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (open source at cited page)'
+      parameters:
+        - { name: doc_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: PDF bytes
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /repository/uploads:
+    post:
+      tags: [C1-repository]
+      operationId: uploadFile
+      summary: "SHOULD: upload a PDF/CSV; PII gate decides accept/reject"
+      x-provider: Sawan
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Upload form)'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, title, source_url, licence]
+              properties:
+                file: { type: string, format: binary }
+                title: { type: string }
+                source_url: { type: string }
+                licence: { type: string }
+                as_of_date: { type: string, format: date }
+      responses:
+        "201":
+          description: Scanned
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/UploadResult" }
+              example:
+                data: { upload_id: up_0001, decision: rejected, pii_hits: [{ type: aadhaar, count: 3, pages: [2] }] }
+                meta: { as_of: "2026-12-03", sources: [], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail: { banner: null, warnings: ["File contains personal identifiers and was not stored."], abstained: false }
+
+  /internal/pii-scan:
+    post:
+      tags: [internal]
+      operationId: piiScan
+      summary: "SHOULD: scan an uploaded file for personal identifiers (AI service only)"
+      x-provider: Sawan
+      x-runs-in: python-ai internal only
+      x-consumers:
+        - 'Ria (Node upload route POST /repository/uploads)'
+      servers:
+        - url: http://ai:8001
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        "200":
+          description: Scan result (no file is stored by this endpoint)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pii_hits: { type: array, items: { type: object, additionalProperties: true } }
+                  decision: { type: string, enum: [accepted, rejected] }
+              example: { decision: rejected, pii_hits: [{ type: aadhaar, count: 3, pages: [2] }] }
+
+  # ---------------------------------------------------------------- C2
+  /search/ask:
+    post:
+      tags: [C2-search]
+      operationId: ask
+      summary: Question -> verified, cited answer or abstention
+      description: |
+        Server-side guardrails: every returned sentence has >=1 citation to a retrieved
+        chunk and passed the NLI support check; otherwise it is dropped. If retrieval
+        or support is insufficient the response has guardrail.abstained=true.
+        SHOULD: `Accept: text/event-stream` streams `sentence` events then one `final` event
+        carrying the same AskResult object.
+      x-provider: Vasu
+      x-runs-in: python-ai (router by provider; proxied by Node backend)
+      x-consumers:
+        - 'Ria (Research Assistant page)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AskRequest" }
+            example:
+              question: "Under the AP Assigned Lands Act, can assigned land be transferred?"
+              filters: { jurisdiction: [AP] }
+              top_k: 5
+      responses:
+        "200":
+          description: Answered or abstained (both 200)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/AskResult" }
+              examples:
+                answered:
+                  value:
+                    data:
+                      answer:
+                        - text: "The Act prohibits the transfer of assigned land, and such transfers are treated as void [1]."
+                          citations: [c_act_ap_assigned_lands_1977_0012]
+                          support_score: 0.91
+                      citations:
+                        - ref: 1
+                          chunk_id: c_act_ap_assigned_lands_1977_0012
+                          doc_id: act_ap_assigned_lands_1977
+                          title: "A.P. Assigned Lands (Prohibition of Transfers) Act, 1977"
+                          section_path: "s.3 > (1)"
+                          page_start: 2
+                          page_end: 2
+                          legal_status: amended
+                          status_checked_on: "2026-12-03"
+                          is_ocr: false
+                          quote: "(illustrative quote; real text is an exact substring of the chunk)"
+                          source_url: "https://www.indiacode.nic.in/"
+                      dropped_sentences: 0
+                      retrieval_top_score: 0.83
+                    meta: { as_of: "2026-12-03", sources: [{ source_id: india_code, licence: public-statute }], generated_at: "2026-12-03T10:00:00Z" }
+                    guardrail:
+                      banner: null
+                      abstained: false
+                      warnings: ["A cited document has later amendments; verify the current text.", "Research demo, not legal advice."]
+                abstained:
+                  value:
+                    data: { answer: [], citations: [], dropped_sentences: 2, retrieval_top_score: 0.21 }
+                    meta: { as_of: "2026-12-03", sources: [], generated_at: "2026-12-03T10:00:00Z" }
+                    guardrail:
+                      banner: null
+                      abstained: true
+                      abstain_reason: insufficient_support
+                      warnings: ["No passage in the 18-document corpus supports an answer. See the closest passages below."]
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /search/retrieve:
+    post:
+      tags: [C2-search]
+      operationId: retrieve
+      summary: Retrieval only (no LLM) - evaluated separately from generation (R4)
+      x-provider: Vasu
+      x-runs-in: python-ai (router by provider; proxied by Node backend)
+      x-consumers:
+        - 'Ria ("show passages" toggle and abstention fallback)'
+        - 'Vasu (eval harness)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RetrieveRequest" }
+            example: { query: "non-agricultural conversion fee", filters: { jurisdiction: [AP] }, top_k: 5 }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          passages: { type: array, items: { $ref: "#/components/schemas/Passage" } }
+
+  /search/related:
+    get:
+      tags: [C2-search]
+      operationId: related
+      summary: "SHOULD: related documents for a topic, district or document"
+      x-provider: Vasu
+      x-runs-in: python-ai (router by provider; proxied by Node backend)
+      x-consumers:
+        - 'Ria (Overview panel 4 "Relevant reports and policies", Map district drawer)'
+      parameters:
+        - { name: doc_id, in: query, schema: { type: string } }
+        - { name: topic, in: query, schema: { type: string }, example: "land use change" }
+        - { name: geo_id, in: query, schema: { type: string }, example: AP-D-547 }
+        - { name: k, in: query, schema: { type: integer, default: 5, maximum: 10 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          items:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                doc_id: { type: string }
+                                title: { type: string }
+                                doc_type: { $ref: "#/components/schemas/DocType" }
+                                score: { type: number }
+                                reason: { type: string, example: "Top passage matches 'conversion of agricultural land'" }
+
+  # ---------------------------------------------------------------- C3
+  /indicators:
+    get:
+      tags: [C3-indicators]
+      operationId: listIndicators
+      x-provider: Srujana
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Dashboard)'
+        - 'Ria (Map indicator picker, mappable=true)'
+      parameters:
+        - { name: category, in: query, schema: { $ref: "#/components/schemas/IndicatorCategory" } }
+        - { name: mappable, in: query, description: "only indicators with district values", schema: { type: boolean } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          items: { type: array, items: { $ref: "#/components/schemas/Indicator" } }
+
+  /indicators/{indicator_id}/values:
+    get:
+      tags: [C3-indicators]
+      operationId: getIndicatorValues
+      x-provider: Srujana
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (tables)'
+        - 'Ria (CSV export button)'
+      parameters:
+        - { name: indicator_id, in: path, required: true, schema: { type: string }, example: lus_non_agri_share }
+        - { name: geo_id, in: query, schema: { type: string }, description: "comma list; omit = all" }
+        - { name: level, in: query, schema: { type: string, enum: [state, district] } }
+        - { name: period_from, in: query, schema: { type: string } }
+        - { name: period_to, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          indicator: { $ref: "#/components/schemas/Indicator" }
+                          values: { type: array, items: { $ref: "#/components/schemas/IndicatorValue" } }
+              example:
+                data:
+                  indicator:
+                    indicator_id: lus_non_agri_share
+                    name: Land under non-agricultural uses (share)
+                    definition: "Area under non-agricultural uses divided by reporting area (DES nine-fold classification)"
+                    unit: share
+                    numerator: non_agricultural_uses_ha
+                    denominator: reporting_area_ha
+                    category: official
+                    source_id: des_ndap
+                    caveat: "Land use (legal/administrative), not satellite land cover"
+                    not_comparable_with: [lulc_built_area_sqkm]
+                    gap_ref: [G6]
+                  values:
+                    - { geo_id: AP-D-547, period_label: "2021", as_of_date: "2021-06-30", as_of_basis: published, value: 0.1785, value_status: derived }
+                meta: { as_of: "2021-06-30", sources: [{ source_id: des_ndap, licence: to-verify }], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail: { banner: null, warnings: [], abstained: false }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /dashboard/panels/{panel_id}:
+    get:
+      tags: [C3-indicators]
+      operationId: getPanel
+      summary: Plotly figure JSON + definitions + as-of for one panel
+      description: |
+        MUST panel_ids: lus_trend, ror_map_linkage, svamitva_stages, field_audit.
+        SHOULD: state_comparison, rainfall_context (Alekhya). The server refuses to
+        build a panel whose indicators lack definition/unit/as_of.
+      x-provider: Srujana
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Dashboard + Overview pages)'
+      parameters:
+        - { name: panel_id, in: path, required: true, schema: { type: string }, example: ror_map_linkage }
+        - { name: geo_id, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Panel" }
+              example:
+                data:
+                  panel_id: ror_map_linkage
+                  title: "Records computerised vs records linked to maps (AP and India)"
+                  figure:
+                    data: [{ type: bar, name: AP, x: [RoR computerised, RoR linked to maps], y: [92.4, 61.43] }]
+                    layout: { yaxis: { title: "% of villages" } }
+                  indicators:
+                    - indicator_id: dilrmp_ror_map_integration_pct
+                      name: Integration of RoR with cadastral maps
+                      definition: "Share of villages whose textual Record of Rights is integrated with the cadastral map"
+                      unit: "% of villages"
+                      numerator: villages linked
+                      denominator: villages in DILRMP MIS
+                      category: official
+                      source_id: dilrmp_mis
+                      as_of: "2026-12-01"
+                      as_of_basis: retrieved
+                  gap_refs: [G1, G4]
+                  notes: ["Digitisation and map linkage are different indicators; neither measures tenure security."]
+                meta: { as_of: "2026-12-01", sources: [{ source_id: dilrmp_mis, licence: to-verify }], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail: { banner: null, warnings: ["as_of is the retrieval date; MIS publication date not confirmed."], abstained: false }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ---------------------------------------------------------------- C4
+  /geo/boundaries:
+    get:
+      tags: [C4-geo]
+      operationId: getBoundaries
+      x-provider: Alekhya
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Map page)'
+      parameters:
+        - { name: level, in: query, required: true, schema: { type: string, enum: [district, mandal] } }
+        - { name: parent_geo_id, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Simplified GeoJSON
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/FeatureCollection" }
+
+  /geo/choropleth:
+    get:
+      tags: [C4-geo]
+      operationId: getChoropleth
+      x-provider: Alekhya
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Map page)'
+      parameters:
+        - { name: indicator_id, in: query, required: true, schema: { type: string }, example: lus_non_agri_share }
+        - { name: period, in: query, required: true, schema: { type: string }, example: "2021" }
+        - { name: method, in: query, schema: { type: string, enum: [quantile, equal_interval], default: quantile } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        allOf:
+                          - $ref: "#/components/schemas/FeatureCollection"
+                          - type: object
+                            properties:
+                              legend:
+                                type: object
+                                properties:
+                                  breaks: { type: array, items: { type: number } }
+                                  method: { type: string }
+                                  unit: { type: string }
+                              indicator: { $ref: "#/components/schemas/Indicator" }
+                              vintage_epoch: { type: string, example: 2014-13dist }
+        "422":
+          { $ref: "#/components/responses/ValidationError" }
+
+  /geo/layers:
+    get:
+      tags: [C4-geo]
+      operationId: listLayers
+      summary: External WMS layer registry (Bhuvan) with access notes
+      x-provider: Alekhya
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Map layer switcher)'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          items: { type: array, items: { $ref: "#/components/schemas/WmsLayer" } }
+              example:
+                data:
+                  items:
+                    - layer_id: bhuvan_ap_lulc50k_1516
+                      title: "AP LULC 1:50,000 (2015-16)"
+                      wms_url: "https://bhuvan-vec2.nrsc.gov.in/bhuvan/lulc/wms"
+                      wms_layer: AP_LULC50K_1516
+                      epoch: "2015-16"
+                      kind: land_cover
+                      bbox: [76.76, 12.62, 84.77, 19.17]
+                      attribution: "NRSC/ISRO Bhuvan"
+                      access_note: "Online view only; access and download conditions depend on the dataset."
+                meta: { as_of: "2026-12-01", sources: [{ source_id: bhuvan, licence: nrsc-terms }], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail: { banner: null, warnings: [], abstained: false }
+
+  /geo/lulc/zonal:
+    get:
+      tags: [C4-geo]
+      operationId: getLulcZonal
+      x-provider: Alekhya
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Map district drawer)'
+      parameters:
+        - { name: geo_id, in: query, required: true, schema: { type: string }, example: AP-D-547 }
+        - { name: product, in: query, schema: { type: string, default: esri_io_lulc_v02 } }
+        - { name: year_from, in: query, schema: { type: integer, example: 2017 } }
+        - { name: year_to, in: query, schema: { type: integer, example: 2023 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          rows: { type: array, items: { $ref: "#/components/schemas/ZonalRow" } }
+                          crosswalk_note: { type: string, example: "Land cover classes; not comparable 1:1 with DES land-use categories." }
+
+  /geo/lulc/agreement:
+    get:
+      tags: [C4-geo]
+      operationId: getLulcAgreement
+      x-provider: Alekhya
+      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
+      x-consumers:
+        - 'Ria (Map "Map quality" card)'
+      parameters:
+        - { name: geo_id, in: query, required: true, schema: { type: string }, example: AP-D-547 }
+        - { name: year, in: query, schema: { type: integer, default: 2021 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Agreement" }
+              example:
+                data:
+                  geo_id: AP-D-547
+                  product_a: esri_io_lulc_v02
+                  product_b: esa_worldcover_v200
+                  year: 2021
+                  n_samples: 3000
+                  sampling_design: "stratified random by product_a class"
+                  overall_agreement: 0.78
+                  quantity_disagreement: 0.07
+                  allocation_disagreement: 0.15
+                  per_class: { crops: { user_agreement: 0.82, producer_agreement: 0.76 } }
+                  reference_is_ground_truth: false
+                meta: { as_of: "2021-12-31", sources: [{ source_id: esri_io, licence: CC-BY-4.0 }, { source_id: esa_worldcover, licence: CC-BY-4.0 }], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail: { banner: null, warnings: ["Agreement between two satellite products, not accuracy against field data."], abstained: false }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ---------------------------------------------------------------- C5
+  /projections/models:
+    get:
+      tags: [C5-projections]
+      operationId: listModels
+      x-provider: Gowthami
+      x-runs-in: python-ai (router by provider; proxied by Node backend)
+      x-consumers:
+        - 'Ria (Projection page)'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          items: { type: array, items: { $ref: "#/components/schemas/ProjectionModel" } }
+
+  /projections/run:
+    post:
+      tags: [C5-projections]
+      operationId: runProjection
+      summary: Scenario projection with intervals; banner always set
+      x-provider: Gowthami
+      x-runs-in: python-ai (router by provider; proxied by Node backend)
+      x-consumers:
+        - 'Ria (Projection page, Overview panel 2)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RunRequest" }
+            example:
+              geo_id: AP-D-547
+              target_class: non_agricultural_uses
+              horizon_end: 2028
+              model_id: damped_trend_v1
+              scenario: { annual_shift_pp: 0.10, shift_from: net_area_sown }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/RunResult" }
+              example:
+                data:
+                  run_id: r_20261203_0001
+                  model_id: damped_trend_v1
+                  series:
+                    - { year: 2021, observed: 0.1785 }
+                    - { year: 2025, estimate: 0.1862, lo80: 0.1815, hi80: 0.1909, lo95: 0.1790, hi95: 0.1934 }
+                  figure: { data: [], layout: {} }
+                  backtest: { train_end: 2018, test_years: [2019, 2020, 2021], mae: 0.0021, rmse: 0.0027, interval_coverage_80: 0.83, quantity_disagreement: 0.004, allocation_disagreement: 0.006, baseline_mae: 0.0034 }
+                  assumptions: ["2014-2021 trend continues", "Scenario: +0.10 pp/yr moved from net sown area", "No policy effect is modelled"]
+                meta: { as_of: "2021-06-30", sources: [{ source_id: des_ndap, licence: to-verify }], generated_at: "2026-12-03T10:00:00Z" }
+                guardrail:
+                  banner: "PROJECTION, NOT CAUSAL: scenario estimate from historical trends (2014-2021). It is not a forecast of policy impact."
+                  warnings: ["Horizon capped at 2030."]
+                  abstained: false
+        "422": { $ref: "#/components/responses/ValidationError" }
+
+  /projections/backtest:
+    get:
+      tags: [C5-projections]
+      operationId: getBacktest
+      x-provider: Gowthami
+      x-runs-in: python-ai (router by provider; proxied by Node backend)
+      x-consumers:
+        - 'Ria (Projection "How reliable is this?" card)'
+      parameters:
+        - { name: model_id, in: query, schema: { type: string } }
+        - { name: geo_id, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          items: { type: array, items: { $ref: "#/components/schemas/Backtest" } }
+
+components:
+  parameters:
+    Limit: { name: limit, in: query, schema: { type: integer, default: 50, maximum: 200 } }
+    Offset: { name: offset, in: query, schema: { type: integer, default: 0 } }
+
+  responses:
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ValidationError:
+      description: Invalid request (e.g. horizon_end > 2030, unknown geo_id)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unavailable:
+      description: Dependency down (LLM or Qdrant)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Envelope:
+      type: object
+      required: [data, meta, guardrail]
+      properties:
+        data: {}
+        meta: { $ref: "#/components/schemas/Meta" }
+        guardrail: { $ref: "#/components/schemas/Guardrail" }
+    Meta:
+      type: object
+      required: [as_of, sources, generated_at]
+      properties:
+        as_of: { type: string, description: "date or period the data describes" }
+        sources:
+          type: array
+          items:
+            type: object
+            properties:
+              source_id: { type: string }
+              licence: { type: string }
+        generated_at: { type: string, format: date-time }
+    Guardrail:
+      type: object
+      required: [banner, warnings, abstained]
+      properties:
+        banner: { type: string, nullable: true, description: "non-dismissable banner text; mandatory on /projections/*" }
+        warnings: { type: array, items: { type: string } }
+        abstained: { type: boolean }
+        abstain_reason:
+          type: string
+          enum: [low_retrieval_score, insufficient_support, out_of_scope_legal_advice, llm_unavailable]
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+        detail: { type: string }
+    Health:
+      type: object
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        db: { type: string }
+        qdrant: { type: string }
+        llm: { type: string }
+        data_version: { type: string }
+
+    Source:
+      type: object
+      properties:
+        source_id: { type: string }
+        name: { type: string }
+        publisher: { type: string }
+        homepage_url: { type: string }
+        licence: { type: string }
+        access_conditions: { type: string }
+    Dataset:
+      type: object
+      required: [dataset_id, title, source_id, licence, as_of_date, as_of_basis, retrieved_at, sha256, pii_status]
+      properties:
+        dataset_id: { type: string }
+        title: { type: string }
+        source_id: { type: string }
+        format: { type: string }
+        row_count: { type: integer, nullable: true }
+        spatial_coverage: { type: string }
+        temporal_coverage: { type: string }
+        as_of_date: { type: string }
+        as_of_basis: { type: string, enum: [published, reference_period, retrieved] }
+        retrieved_at: { type: string, format: date }
+        licence: { type: string, description: "never empty; 'to-verify' if unknown" }
+        pii_status: { type: string, enum: [none, aggregate_only, blocked] }
+        sha256: { type: string }
+        quality_flags: { type: object, additionalProperties: true }
+        component_tags: { type: array, items: { type: string } }
+    DocType:
+      type: string
+      enum: [act, rules, amendment, guideline, sop, manual, metadata, research, review]
+    Jurisdiction:
+      type: string
+      enum: [AP, Central, Other-State]
+    Document:
+      type: object
+      required: [doc_id, title, doc_type, jurisdiction, legal_status, status_checked_on, licence]
+      properties:
+        doc_id: { type: string }
+        title: { type: string }
+        doc_type: { $ref: "#/components/schemas/DocType" }
+        jurisdiction: { $ref: "#/components/schemas/Jurisdiction" }
+        issuing_body: { type: string }
+        year: { type: integer }
+        effective_from: { type: string, format: date, nullable: true }
+        legal_status: { type: string, enum: [in_force, amended, repealed, non_statutory, unknown] }
+        status_checked_on: { type: string, format: date }
+        pages: { type: integer }
+        ocr_pages: { type: array, items: { type: integer } }
+        language: { type: string }
+        source_url: { type: string }
+        licence: { type: string }
+        corpus_tier: { type: string, enum: [must, should] }
+    UploadResult:
+      type: object
+      properties:
+        upload_id: { type: string }
+        decision: { type: string, enum: [accepted, rejected] }
+        dataset_id: { type: string, nullable: true }
+        pii_hits:
+          type: array
+          items:
+            type: object
+            properties:
+              type: { type: string, enum: [aadhaar, pan, phone, email, relation_name] }
+              count: { type: integer }
+              pages: { type: array, items: { type: integer } }
+
+    AskRequest:
+      type: object
+      required: [question]
+      properties:
+        question: { type: string, minLength: 5, maxLength: 1000 }
+        filters: { $ref: "#/components/schemas/SearchFilters" }
+        top_k: { type: integer, default: 5, minimum: 1, maximum: 10 }
+    RetrieveRequest:
+      type: object
+      required: [query]
+      properties:
+        query: { type: string }
+        filters: { $ref: "#/components/schemas/SearchFilters" }
+        top_k: { type: integer, default: 5, maximum: 20 }
+    SearchFilters:
+      type: object
+      properties:
+        jurisdiction: { type: array, items: { $ref: "#/components/schemas/Jurisdiction" } }
+        doc_type: { type: array, items: { $ref: "#/components/schemas/DocType" } }
+        doc_id: { type: array, items: { type: string } }
+    Passage:
+      type: object
+      properties:
+        chunk_id: { type: string }
+        doc_id: { type: string }
+        title: { type: string }
+        section_path: { type: string }
+        page_start: { type: integer }
+        page_end: { type: integer }
+        score: { type: number }
+        text: { type: string }
+        is_ocr: { type: boolean }
+        legal_status: { type: string }
+    Citation:
+      type: object
+      required: [ref, chunk_id, doc_id, title, page_start, legal_status, status_checked_on, quote]
+      properties:
+        ref: { type: integer }
+        chunk_id: { type: string }
+        doc_id: { type: string }
+        title: { type: string }
+        section_path: { type: string }
+        page_start: { type: integer }
+        page_end: { type: integer }
+        legal_status: { type: string }
+        status_checked_on: { type: string, format: date }
+        is_ocr: { type: boolean }
+        quote: { type: string, description: "exact substring of the stored chunk" }
+        source_url: { type: string }
+    AskResult:
+      type: object
+      required: [answer, citations, dropped_sentences]
+      properties:
+        answer:
+          type: array
+          items:
+            type: object
+            required: [text, citations, support_score]
+            properties:
+              text: { type: string }
+              citations: { type: array, minItems: 1, items: { type: string } }
+              support_score: { type: number, minimum: 0, maximum: 1 }
+        citations: { type: array, items: { $ref: "#/components/schemas/Citation" } }
+        dropped_sentences: { type: integer }
+        retrieval_top_score: { type: number }
+        closest_passages: { type: array, items: { $ref: "#/components/schemas/Passage" }, description: "filled when abstained" }
+
+    IndicatorCategory:
+      type: string
+      enum: [official, audit, derived, context]
+    Indicator:
+      type: object
+      required: [indicator_id, name, definition, unit, category, source_id]
+      properties:
+        indicator_id: { type: string }
+        name: { type: string }
+        definition: { type: string }
+        unit: { type: string }
+        numerator: { type: string }
+        denominator: { type: string }
+        category: { $ref: "#/components/schemas/IndicatorCategory" }
+        source_id: { type: string }
+        dataset_id: { type: string }
+        frequency: { type: string }
+        caveat: { type: string }
+        not_comparable_with: { type: array, items: { type: string } }
+        gap_ref: { type: array, items: { type: string } }
+        as_of: { type: string, description: "latest as_of among values (in panel context)" }
+        as_of_basis: { type: string }
+    IndicatorValue:
+      type: object
+      required: [geo_id, period_label, as_of_date, as_of_basis, value, value_status]
+      properties:
+        geo_id: { type: string }
+        period_label: { type: string }
+        as_of_date: { type: string }
+        as_of_basis: { type: string, enum: [published, reference_period, retrieved] }
+        value: { type: number, nullable: true, description: "null = not reported" }
+        value_status: { type: string, enum: [reported, derived, rolled_up] }
+        note: { type: string }
+    Panel:
+      type: object
+      required: [panel_id, title, figure, indicators]
+      properties:
+        panel_id: { type: string }
+        title: { type: string }
+        figure: { type: object, description: "Plotly figure JSON {data, layout}", additionalProperties: true }
+        indicators: { type: array, minItems: 1, items: { $ref: "#/components/schemas/Indicator" } }
+        gap_refs: { type: array, items: { type: string } }
+        notes: { type: array, items: { type: string } }
+
+    FeatureCollection:
+      type: object
+      required: [type, features]
+      properties:
+        type: { type: string, enum: [FeatureCollection] }
+        features:
+          type: array
+          items:
+            type: object
+            properties:
+              type: { type: string, enum: [Feature] }
+              geometry: { type: object, additionalProperties: true }
+              properties:
+                type: object
+                properties:
+                  geo_id: { type: string }
+                  name: { type: string }
+                  value: { type: number, nullable: true }
+                  class: { type: integer, nullable: true }
+                additionalProperties: true
+    WmsLayer:
+      type: object
+      required: [layer_id, wms_url, wms_layer, attribution, access_note]
+      properties:
+        layer_id: { type: string }
+        title: { type: string }
+        wms_url: { type: string }
+        wms_layer: { type: string }
+        epoch: { type: string }
+        kind: { type: string, enum: [land_cover, wasteland, boundary] }
+        bbox: { type: array, items: { type: number }, minItems: 4, maxItems: 4 }
+        attribution: { type: string }
+        access_note: { type: string }
+    ZonalRow:
+      type: object
+      properties:
+        geo_id: { type: string }
+        product: { type: string }
+        year: { type: integer }
+        harmonised_class: { type: string, enum: [water, trees, crops, built, bare, rangeland, flooded_veg, snow_ice, clouds] }
+        area_sqkm: { type: number }
+        share: { type: number }
+    Agreement:
+      type: object
+      required: [geo_id, product_a, product_b, year, n_samples, overall_agreement, quantity_disagreement, allocation_disagreement, reference_is_ground_truth]
+      properties:
+        geo_id: { type: string }
+        product_a: { type: string }
+        product_b: { type: string }
+        year: { type: integer }
+        n_samples: { type: integer }
+        sampling_design: { type: string }
+        overall_agreement: { type: number }
+        quantity_disagreement: { type: number }
+        allocation_disagreement: { type: number }
+        per_class: { type: object, additionalProperties: true }
+        reference_is_ground_truth: { type: boolean }
+
+    ProjectionModel:
+      type: object
+      properties:
+        model_id: { type: string }
+        name: { type: string }
+        target_classes: { type: array, items: { type: string } }
+        train_start: { type: integer }
+        train_end: { type: integer }
+        max_horizon: { type: integer, example: 2030 }
+        beats_baseline: { type: boolean }
+        model_card_url: { type: string }
+    RunRequest:
+      type: object
+      required: [geo_id, target_class, horizon_end]
+      properties:
+        geo_id: { type: string, description: "district geo_id or AP-S-28 for state" }
+        target_class: { type: string, enum: [net_area_sown, non_agricultural_uses, fallow_total, forests, other] }
+        horizon_end: { type: integer, minimum: 2024, maximum: 2030 }
+        model_id: { type: string }
+        scenario:
+          type: object
+          properties:
+            annual_shift_pp: { type: number, minimum: -1, maximum: 1, description: "percentage points per year added to target_class" }
+            shift_from: { type: string, enum: [net_area_sown, fallow_total, other] }
+    RunResult:
+      type: object
+      required: [run_id, model_id, series, backtest, assumptions]
+      properties:
+        run_id: { type: string }
+        model_id: { type: string }
+        series:
+          type: array
+          items:
+            type: object
+            properties:
+              year: { type: integer }
+              observed: { type: number, nullable: true }
+              estimate: { type: number, nullable: true }
+              lo80: { type: number, nullable: true }
+              hi80: { type: number, nullable: true }
+              lo95: { type: number, nullable: true }
+              hi95: { type: number, nullable: true }
+        figure: { type: object, additionalProperties: true }
+        backtest: { $ref: "#/components/schemas/Backtest" }
+        assumptions: { type: array, items: { type: string } }
+    Backtest:
+      type: object
+      properties:
+        model_id: { type: string }
+        geo_id: { type: string }
+        target_class: { type: string }
+        train_end: { type: integer }
+        test_years: { type: array, items: { type: integer } }
+        mae: { type: number }
+        rmse: { type: number }
+        interval_coverage_80: { type: number }
+        quantity_disagreement: { type: number }
+        allocation_disagreement: { type: number }
+        baseline_mae: { type: number }
