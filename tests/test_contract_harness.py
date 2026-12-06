@@ -3,7 +3,7 @@ from openapi_spec_validator import validate
 from conftest import client,assert_envelope,assert_schema,assert_projection_banner_present
 
 def test_openapi_contract_spec_is_valid():
- c=yaml.safe_load(open('../api_contract.yaml',encoding='utf-8'))
+ c=yaml.safe_load(open('api_contract.yaml',encoding='utf-8'))
  validate(c)
 
 def test_contract_harness_core_operations():

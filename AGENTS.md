@@ -67,7 +67,7 @@ Planetary Computer access is required. Outputs: `data/processed/lulc/` and `data
 ## Contract mock and Docker
 
 ```powershell
-make mock                                           # or scripts\mock.ps1; references ../api_contract.yaml
+make mock                                           # or scripts\mock.ps1; references api_contract.yaml
 docker compose config
 docker compose build api                            # needs Docker Desktop running
 docker compose up qdrant

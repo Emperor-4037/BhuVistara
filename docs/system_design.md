@@ -97,12 +97,12 @@ flowchart TB
 
 ### 1.3 Prototype runtime profile (added 6 Dec 2026)
 
-All code lives under `Project/` (`Project/api`, `Project/pipelines`, `Project/data`, `Project/storage`, `Project/eval`, `Project/tests`, `Project/docs`). `Project/Datasets/` is a read-only input and is never written to. To keep the prototype runnable on one laptop without Docker, every service has a zero-infrastructure fallback:
+All code lives at the repository root (`api`, `pipelines`, `data`, `storage`, `eval`, `tests`, `docs`). `Datasets/` is a read-only input and is never written to. To keep the prototype runnable on one laptop without Docker, every service has a zero-infrastructure fallback:
 
 | Concern | Full stack (compose) | Prototype fallback (default when the env var is unset) |
 |---|---|---|
-| Catalogue, projections | PostgreSQL tables (§3.2), loaded by `seed` | Services read the same versioned artefacts directly from `Project/data/processed/` (CSV/JSON/Parquet). The SQL migrations remain the schema of record. |
-| Vector store | Qdrant server (`QDRANT_URL`) | Qdrant embedded local mode (`QdrantClient(path="Project/data/qdrant")`), same collection and payload |
+| Catalogue, projections | PostgreSQL tables (§3.2), loaded by `seed` | Services read the same versioned artefacts directly from `data/processed/` (CSV/JSON/Parquet). The SQL migrations remain the schema of record. |
+| Vector store | Qdrant server (`QDRANT_URL`) | Qdrant embedded local mode (`QdrantClient(path="data/qdrant")`), same collection and payload |
 | LLM | Gemini/OpenAI (`LLM_PROVIDER`, `LLM_API_KEY`) | `LLM_PROVIDER=extractive`: answer sentences are quoted from the top reranked passages, then pass the same citation verifier. `/health` reports `llm: extractive`. |
 | C5 training data | `indicator_value` (C3) | Until C3 publishes `data/processed/c3/indicator_value.parquet`, `pipelines/c5_train/extract.py` derives shares from `ap_nine_fold_lus_clean.csv` with the same C3 cleaning rules (§4.3) and logs that it did so. |
 | LULC (M4) | Planetary Computer STAC fetch | Network-only, optional pipeline (`pipelines/c1_lulc`); E17/E18 return 404/empty until its outputs exist. |

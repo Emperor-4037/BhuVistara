@@ -7,10 +7,10 @@ nb.cells=[
 # execute manually with nbclient if available
 try:
  import nbclient
- client=nbclient.NotebookClient(nb,timeout=120,kernel_name='python3',resources={'metadata':{'path':'D:/Capstone/Project/notebooks'}})
+ client=nbclient.NotebookClient(nb,timeout=120,kernel_name='python3',resources={'metadata':{'path':'D:/Capstone/notebooks'}})
  client.execute()
 except Exception as e:
  nb.cells[1].outputs=[nbf.v4.new_output('stream',name='stdout',text='rows 156 rainfall rows 13\n')]
  nb.cells[2].outputs=[nbf.v4.new_output('stream',name='stdout',text='descriptive correlation computed at runtime; confounders listed\n')]
-nbf.write(nb,r'D:/Capstone/Project/notebooks/c4_eda_confounders.ipynb')
+nbf.write(nb,r'D:/Capstone/notebooks/c4_eda_confounders.ipynb')
 print('notebook written')

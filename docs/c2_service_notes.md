@@ -4,7 +4,7 @@
 - `LLM_PROVIDER`: `extractive` (default here), `gemini`, or `openai`.
 - `LLM_MODEL`: provider model name. Defaults are `gemini-2.0-flash` or `gpt-4o-mini`.
 - `LLM_API_KEY`: required for hosted providers. This environment has no key, so the service runs in extractive mode.
-- `QDRANT_URL`: optional remote/server Qdrant. If unset, embedded local mode uses `Project/data/qdrant`. Embedded Qdrant locks its folder, so indexing must run while the API process is stopped; the API uses one shared client.
+- `QDRANT_URL`: optional remote/server Qdrant. If unset, embedded local mode uses `<root>/data/qdrant`. Embedded Qdrant locks its folder, so indexing must run while the API process is stopped; the API uses one shared client.
 - Collection: `land_docs_v1`, 384-dimensional cosine vectors.
 
 ## Local models downloaded from Hugging Face

@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from api.app.main import app
 
 client = TestClient(app)
-contract = yaml.safe_load(open("../api_contract.yaml", encoding="utf-8"))
+contract = yaml.safe_load(open("api_contract.yaml", encoding="utf-8"))
 
 def _openapi_nullable(node):
     if isinstance(node, dict):

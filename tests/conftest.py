@@ -11,7 +11,7 @@ def openapi_nullable(node):
     return node
 
 def contract():
-    return yaml.safe_load(open('../api_contract.yaml',encoding='utf-8'))
+    return yaml.safe_load(open('api_contract.yaml',encoding='utf-8'))
 
 def assert_envelope(resp):
     assert resp.status_code in (200,201),resp.text

@@ -37,3 +37,18 @@ build/
 # OS & editor junk
 .DS_Store
 Thumbs.db
+
+# Scratch run logs
+logs/
+*.log
+docker_config.*
+lulc_retry_start.txt
+
+# Test artefacts
+.cache/
+frontend/test-results/
+frontend/playwright-report/
+
+# Local vector store
+data/qdrant/
+storage/uploads/*

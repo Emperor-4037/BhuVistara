@@ -1,6 +1,6 @@
 # BhuVistara Prototype: Design Package
 
-Design and team split for the capstone prototype "National Digital Platform for Research, Policy Innovation and Evidence-Based Land Governance" (SIH26019, Andhra Pradesh). Prepared 3 Dec 2026. Prototype code for C1 (repository), C2 (RAG search) and C5 (projection) now lives in [`Project/`](Project/AGENTS.md) (run and test commands in `Project/AGENTS.md`); C3, C4 and the frontend are not implemented yet.
+Design and team split for the capstone prototype "National Digital Platform for Research, Policy Innovation and Evidence-Based Land Governance" (SIH26019, Andhra Pradesh). Prepared 3 Dec 2026. Prototype code for C1 (repository), C2 (RAG search) and C5 (projection) now lives in the repository root (run and test commands in [`AGENTS.md`](AGENTS.md)); C3, C4 and the frontend are not implemented yet.
 
 ## File guide
 
