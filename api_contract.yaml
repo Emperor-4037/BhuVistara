@@ -9,20 +9,15 @@ info:
     each backend router must return payloads that validate against these schemas.
     Owner of this file: Ria (integration lead). Changes go through a PR reviewed by
     the provider AND at least one consumer of the changed endpoint.
-    `x-provider` = person accountable for the content/logic; `x-runs-in` = which service
-    answers; `x-consumers` = who calls it.
-    Runtime split: the public API is a Node.js (Express, JavaScript) backend on :8000.
-    It serves C1/C3/C4 from PostgreSQL views/tables (routes written by Ria) and proxies
-    /search/* and /projections/* to the internal Python FastAPI AI service (ai:8001).
-    /internal/* exists only on the AI service and is never proxied to the browser.
+    `x-provider` / `x-consumers` on every operation who builds and who uses it.
+    Runtime: a single Python FastAPI backend process on :8000 serves everything;
+    each provider writes their own router in `api/app/`.
     Research demo, not legal advice. Example numbers are illustrative unless noted.
 servers:
   - url: http://localhost:8000/api/v1
     description: docker compose
   - url: http://127.0.0.1:4010
     description: Prism mock
-  - url: http://ai:8001
-    description: internal Python AI service (compose network only; serves /search, /projections, /internal)
 tags:
   - name: system
   - name: C1-repository
@@ -30,7 +25,6 @@ tags:
   - name: C3-indicators
   - name: C4-geo
   - name: C5-projections
-  - name: internal
 
 paths:
   /health:
@@ -39,7 +33,6 @@ paths:
       operationId: getHealth
       summary: Liveness of api, db, qdrant, llm
       x-provider: Ria
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'docker-healthcheck'
         - 'Playwright smoke test'
@@ -58,7 +51,6 @@ paths:
       operationId: listDatasets
       summary: List catalogued datasets with provenance
       x-provider: Sawan
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Repository page)'
       parameters:
@@ -108,7 +100,6 @@ paths:
       tags: [C1-repository]
       operationId: getDataset
       x-provider: Sawan
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (dataset detail, source links from C3/C4 meta)'
       parameters:
@@ -138,9 +129,9 @@ paths:
       operationId: listDocuments
       summary: List RAG-corpus documents with legal validity metadata
       x-provider: Sawan
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Repository page)'
+        - 'Vasu (related-documents join)'
       parameters:
         - { name: doc_type, in: query, schema: { $ref: "#/components/schemas/DocType" } }
         - { name: jurisdiction, in: query, schema: { $ref: "#/components/schemas/Jurisdiction" } }
@@ -188,7 +179,6 @@ paths:
       tags: [C1-repository]
       operationId: getDocument
       x-provider: Sawan
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (citation popover)'
       parameters:
@@ -212,7 +202,6 @@ paths:
       operationId: getDocumentFile
       summary: Stream the stored original PDF (frontend appends #page=N)
       x-provider: Sawan
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (open source at cited page)'
       parameters:
@@ -231,7 +220,6 @@ paths:
       operationId: uploadFile
       summary: "SHOULD: upload a PDF/CSV; PII gate decides accept/reject"
       x-provider: Sawan
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Upload form)'
       requestBody:
@@ -263,38 +251,6 @@ paths:
                 meta: { as_of: "2026-12-03", sources: [], generated_at: "2026-12-03T10:00:00Z" }
                 guardrail: { banner: null, warnings: ["File contains personal identifiers and was not stored."], abstained: false }
 
-  /internal/pii-scan:
-    post:
-      tags: [internal]
-      operationId: piiScan
-      summary: "SHOULD: scan an uploaded file for personal identifiers (AI service only)"
-      x-provider: Sawan
-      x-runs-in: python-ai internal only
-      x-consumers:
-        - 'Ria (Node upload route POST /repository/uploads)'
-      servers:
-        - url: http://ai:8001
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              required: [file]
-              properties:
-                file: { type: string, format: binary }
-      responses:
-        "200":
-          description: Scan result (no file is stored by this endpoint)
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  pii_hits: { type: array, items: { type: object, additionalProperties: true } }
-                  decision: { type: string, enum: [accepted, rejected] }
-              example: { decision: rejected, pii_hits: [{ type: aadhaar, count: 3, pages: [2] }] }
-
   # ---------------------------------------------------------------- C2
   /search/ask:
     post:
@@ -308,7 +264,6 @@ paths:
         SHOULD: `Accept: text/event-stream` streams `sentence` events then one `final` event
         carrying the same AskResult object.
       x-provider: Vasu
-      x-runs-in: python-ai (router by provider; proxied by Node backend)
       x-consumers:
         - 'Ria (Research Assistant page)'
       requestBody:
@@ -377,7 +332,6 @@ paths:
       operationId: retrieve
       summary: Retrieval only (no LLM) - evaluated separately from generation (R4)
       x-provider: Vasu
-      x-runs-in: python-ai (router by provider; proxied by Node backend)
       x-consumers:
         - 'Ria ("show passages" toggle and abstention fallback)'
         - 'Vasu (eval harness)'
@@ -408,7 +362,6 @@ paths:
       operationId: related
       summary: "SHOULD: related documents for a topic, district or document"
       x-provider: Vasu
-      x-runs-in: python-ai (router by provider; proxied by Node backend)
       x-consumers:
         - 'Ria (Overview panel 4 "Relevant reports and policies", Map district drawer)'
       parameters:
@@ -446,9 +399,9 @@ paths:
       tags: [C3-indicators]
       operationId: listIndicators
       x-provider: Srujana
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Dashboard)'
+        - 'Alekhya (choropleth indicator picker)'
         - 'Ria (Map indicator picker, mappable=true)'
       parameters:
         - { name: category, in: query, schema: { $ref: "#/components/schemas/IndicatorCategory" } }
@@ -473,9 +426,10 @@ paths:
       tags: [C3-indicators]
       operationId: getIndicatorValues
       x-provider: Srujana
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (tables)'
+        - 'Alekhya (choropleth via services.indicators.get_values)'
+        - 'Gowthami (training extract)'
         - 'Ria (CSV export button)'
       parameters:
         - { name: indicator_id, in: path, required: true, schema: { type: string }, example: lus_non_agri_share }
@@ -528,7 +482,6 @@ paths:
         SHOULD: state_comparison, rainfall_context (Alekhya). The server refuses to
         build a panel whose indicators lack definition/unit/as_of.
       x-provider: Srujana
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Dashboard + Overview pages)'
       parameters:
@@ -575,7 +528,6 @@ paths:
       tags: [C4-geo]
       operationId: getBoundaries
       x-provider: Alekhya
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Map page)'
       parameters:
@@ -598,7 +550,6 @@ paths:
       tags: [C4-geo]
       operationId: getChoropleth
       x-provider: Alekhya
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Map page)'
       parameters:
@@ -637,7 +588,6 @@ paths:
       operationId: listLayers
       summary: External WMS layer registry (Bhuvan) with access notes
       x-provider: Alekhya
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Map layer switcher)'
       responses:
@@ -674,9 +624,9 @@ paths:
       tags: [C4-geo]
       operationId: getLulcZonal
       x-provider: Alekhya
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Map district drawer)'
+        - 'Gowthami (SHOULD land-cover series)'
       parameters:
         - { name: geo_id, in: query, required: true, schema: { type: string }, example: AP-D-547 }
         - { name: product, in: query, schema: { type: string, default: esri_io_lulc_v02 } }
@@ -703,7 +653,6 @@ paths:
       tags: [C4-geo]
       operationId: getLulcAgreement
       x-provider: Alekhya
-      x-runs-in: node-backend (route by Ria; reads provider-owned view/table)
       x-consumers:
         - 'Ria (Map "Map quality" card)'
       parameters:
@@ -743,7 +692,6 @@ paths:
       tags: [C5-projections]
       operationId: listModels
       x-provider: Gowthami
-      x-runs-in: python-ai (router by provider; proxied by Node backend)
       x-consumers:
         - 'Ria (Projection page)'
       responses:
@@ -767,7 +715,6 @@ paths:
       operationId: runProjection
       summary: Scenario projection with intervals; banner always set
       x-provider: Gowthami
-      x-runs-in: python-ai (router by provider; proxied by Node backend)
       x-consumers:
         - 'Ria (Projection page, Overview panel 2)'
       requestBody:
@@ -814,7 +761,6 @@ paths:
       tags: [C5-projections]
       operationId: getBacktest
       x-provider: Gowthami
-      x-runs-in: python-ai (router by provider; proxied by Node backend)
       x-consumers:
         - 'Ria (Projection "How reliable is this?" card)'
       parameters:

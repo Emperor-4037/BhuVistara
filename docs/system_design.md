@@ -14,9 +14,9 @@ Short names used throughout:
 | C3 | Governance dashboard (indicators with definitions and "as of" dates) | Srujana |
 | C4 | GIS map with LULC layers over administrative boundaries | Alekhya |
 | C5 | Land-use trend projection (scenario estimates, not causal) | Gowthami |
-| FE/BE/INT | Web frontend, Node.js API backend, integration, end-to-end QA | Ria (integration lead) |
+| FE/INT | Web frontend, API app shell, integration, end-to-end QA | Ria (integration lead) |
 
-**Language split (team decision, 3 Dec 2026):** the request-serving **backend is JavaScript** (Node.js + Express). The **AI parts are Python**: C2 RAG and C5 ML run as one Python FastAPI service, `ai/`. Offline data pipelines (`pipelines/`: ETL, OCR, raster zonal stats, agreement metrics, panel building) also stay in Python. They do not serve requests, and every data owner's profile lists only Python tooling (Pandas, GeoPandas, rasterio, Plotly).
+**Language:** the whole backend is **Python + FastAPI** (team decision, 6 Dec 2026). This includes C2 RAG, C5 ML and the C1/C3/C4 service endpoints, all in one process. Offline data pipelines (`pipelines/`: ETL, OCR, raster zonal stats, agreement metrics, panel building) are Python as well, matching the data owners' profiles. The browser UI is Next.js/React (JavaScript), which is frontend, not backend.
 
 Review paper references: gaps **G1–G9** and design considerations **R1–R10** come from `Research_paper/paper/main.tex` (Table "Evidence-based gap matrix" and Section "Design considerations").
 
@@ -56,18 +56,13 @@ flowchart TB
     FS[("storage/ (local files)<br/>original PDFs, processed CSV/Parquet")]
   end
 
-  subgraph BE["Node.js backend (backend/, Express, JavaScript) - public API /api/v1"]
-    R1["/repository (C1)<br/>reads api.v_* views"]
-    R3["/indicators, /dashboard (C3)<br/>serves precomputed panels"]
-    R4["/geo (C4)<br/>GeoJSON, choropleth cache, LULC"]
-    RP["proxy /search/* and /projections/*"]
-    G["Contract validation (express-openapi-validator)<br/>envelope + guardrail fields required<br/>banner assertion on /projections"]
-  end
-
-  subgraph AI["Python AI service (ai/, FastAPI) - internal only, port 8001"]
-    R2["/search (C2)<br/>retrieve, rerank, LLM, citation check, abstain"]
-    R5["/projections (C5)<br/>model runs, backtest, banner"]
-    RI["/internal/pii-scan (C1 upload gate)"]
+  subgraph API["FastAPI app (api/, Python) - one process, one router per component"]
+    R1["/repository (C1)<br/>Sawan"]
+    R2["/search (C2)<br/>retrieve, rerank, LLM,<br/>citation check, abstain - Vasu"]
+    R3["/indicators, /dashboard (C3)<br/>Srujana"]
+    R4["/geo (C4)<br/>GeoJSON, choropleth, LULC - Alekhya"]
+    R5["/projections (C5)<br/>model runs, backtest, banner - Gowthami"]
+    G["Guardrail layer<br/>citation check + abstention (C2)<br/>metadata enforcement (C3)<br/>agreement metrics (C4/C5)<br/>projection banner (C5)<br/>PII gate (C1)"]
   end
 
   subgraph FE["Next.js frontend (frontend/)"]
@@ -86,28 +81,19 @@ flowchart TB
   S7 -. "online WMS, display only" .-> F4
   P3 --> P6 --> DB
   P1 --> FS
-  DB --> R1 & R3 & R4
-  DB --> R5
+  DB --> R1 & R3 & R4 & R5
   QD --> R2
   DB --> R2
-  RP --> R2 & R5
-  R1 -. "upload" .-> RI
-  R1 & R3 & R4 & RP --- G
+  R1 & R2 & R3 & R4 & R5 --- G
   G --> F1 & F2 & F3 & F4 & F5
 ```
 
 ### 1.2 Design rules
 
-1. **Two services, one public entry point.**
-   - The **Node.js backend** (`backend/`, Express, plain JavaScript, ES modules) is the only thing the browser calls.
-     - It serves C1, C3 and C4 directly from PostgreSQL.
-     - It reverse-proxies `/api/v1/search/*` and `/api/v1/projections/*`, including SSE streaming, to the **Python AI service** (`ai/`, FastAPI). That service is not exposed outside the compose network.
-   - Ria writes all Node routes. They are thin: parameter checks, one SQL query against an owner-maintained `api.v_*` view or precomputed table, and the envelope. Data logic lives with the data owners, in SQL views and Python pipelines.
-   - Vasu owns the AI service shell. Vasu (C2) and Gowthami (C5) each own their router in it. Sawan owns its `/internal/pii-scan` router.
-2. **Precompute in Python, serve from Node.** Dashboard panel figures (Plotly JSON), choropleth classes and breaks, LULC zonal tables and agreement metrics are all computed by Python pipelines and written to tables. Node only reads them. This keeps every number's logic in the language its owner knows.
-3. **Batch pipelines, served from storage.** All heavy work runs offline in `pipelines/`: OCR, embeddings, raster zonal statistics and model training. Outputs are versioned as CSV/Parquet in `data/processed/` and loaded by a one-shot `seed` container. The demo therefore runs offline, except for the Bhuvan WMS layers and the LLM API.
-4. **Guardrails are enforced server-side, twice.** First, the producing code enforces each guardrail: the Python verifier, banner and panel builder, and the DB constraints. Second, the Node backend validates every response against `api_contract.yaml` (`express-openapi-validator` with `validateResponses: true`). For example, it returns 500 instead of a panel without a definition or as-of, or a projection without a banner. The frontend renders `guardrail` fields but cannot switch them off.
-5. **Contract first.** `api_contract.yaml` (OpenAPI 3.0) is the source of truth for both services. The frontend starts against a Prism mock generated from it. Node routes (Jest + supertest) and Python routers (pytest) are tested against its examples.
+1. **One backend process.** A single FastAPI app (`api/`) with one router per component, so there is no separate gateway. Each owner writes their own router and service module in Python: Sawan `routers/repository.py`, Vasu `routers/search.py`, Srujana `routers/indicators.py` + `routers/dashboard.py`, Alekhya `routers/geo.py`, Gowthami `routers/projections.py`. The integration lead owns `api/app/main.py`, the shared response envelope and CORS.
+2. **Batch pipelines, served from storage.** All heavy work runs offline in `pipelines/`: OCR, embeddings, raster zonal statistics and model training. Outputs are versioned as CSV/Parquet in `data/processed/` and loaded by a one-shot `seed` container. The demo therefore runs offline, except for the Bhuvan WMS layers and the LLM API.
+3. **Guardrails are enforced server-side.** The producing router or service enforces each guardrail: the citation verifier, the projection banner, the panel definition checks and the DB constraints. Routers are additionally tested against the contract examples, so a panel without a definition or a projection without a banner fails CI. The frontend renders the `guardrail` fields it receives but cannot switch them off.
+4. **Contract first.** `api_contract.yaml` (OpenAPI 3.0) is the source of truth. The frontend starts against a Prism mock generated from it. Backend routers are tested (pytest + httpx) against its examples.
 
 ---
 
@@ -117,12 +103,10 @@ The stack is kept small and uses only what the team profiles already show (`Deta
 
 | Layer | Choice | Why (one line) |
 |---|---|---|
-| Backend language / API | Node.js 20 LTS + Express 4, plain JavaScript (ES modules) | Team decision; Ria lists Express.js and is the only full-stack engineer. |
-| Backend libraries | `pg` (node-postgres), `express-openapi-validator`, `http-proxy-middleware`, `multer`, `pino` | Minimal set: SQL, contract validation, proxy to the AI service, uploads, logs. No ORM; queries hit owner-maintained views. |
-| AI / data language | Python 3.11 | All five data/ML profiles list Python + Pandas; covers RAG, ML and pipelines. |
-| AI service API | FastAPI + Pydantic v2 (`ai/`, internal port 8001) | Listed by Vasu and Gowthami; supports async streaming for the chat. |
+| Language | Python 3.11 | All five data/ML profiles list Python + Pandas; covers backend, RAG, ML and pipelines. |
+| API | FastAPI + Pydantic v2 (single process, `api/`) | Listed by Ria, Gowthami, Vasu; produces OpenAPI automatically; async supports SSE streaming for the chat. |
 | Relational + spatial DB | PostgreSQL 16 + PostGIS 3.4 | Listed by Srujana, Alekhya, Sawan, Vasu; the existing `sih26019/db/schema.sql` already targets it. |
-| Python DB access (pipelines, AI service) | SQLAlchemy 2 + GeoAlchemy2 | Listed by Srujana and Sawan. |
+| ORM / loaders | SQLAlchemy 2 + GeoAlchemy2 | Listed by Srujana and Sawan. |
 | Vector DB | Qdrant (single node, Docker) | Listed by Vasu; he has prior Qdrant and FastAPI experience (see `Reports/project_datasets_essential_vs_future.md`). |
 | Embeddings | `BAAI/bge-small-en-v1.5` via sentence-transformers (local, CPU) | Free, small (384-d) and English. The corpus is English. |
 | Reranker / support check | `cross-encoder/ms-marco-MiniLM-L-6-v2` (rerank), `cross-encoder/nli-deberta-v3-small` (entailment) | Both are small and local, so the citation check needs no second LLM call. |
@@ -133,8 +117,8 @@ The stack is kept small and uses only what the team profiles already show (`Deta
 | Charts | Plotly (Python builds figure JSON, frontend renders with `react-plotly.js`) | Srujana and Alekhya list Plotly. Power BI was not chosen (see README "Assumptions"). |
 | Frontend | Next.js (React) + Tailwind + React Query + react-leaflet | Exactly Ria's listed stack. Leaflet also renders Bhuvan WMS natively. |
 | Mock server | Stoplight Prism (`npx @stoplight/prism-cli mock api_contract.yaml`) | Lets the frontend be built in parallel with zero backend code. |
-| Packaging | Docker Compose (db, qdrant, backend [Node], ai [Python], frontend, seed [Python]) | Listed by Ria, Gowthami, Vasu, Sawan. It provides the single run command. |
-| Tests | Jest + supertest (Node backend), pytest (AI service, pipelines), Playwright (one end-to-end smoke test) | Kept minimal. |
+| Packaging | Docker Compose (db, qdrant, api, frontend, seed) | Listed by Ria, Gowthami, Vasu, Sawan. It provides the single run command. |
+| Tests | pytest + httpx (API, pipelines), Playwright (one end-to-end smoke test) | Kept minimal. |
 
 Not used: LangGraph agent (COULD only), MinIO (local folder is enough), MLflow, Power BI, auth/JWT (the demo is public and read-only).
 
@@ -199,14 +183,7 @@ backtest_metric(model_id FK, geo_id FK, target_class, train_end, test_years INT[
 projection_run(run_id PK, model_id FK, scenario JSONB, horizon_end, created_at)
 projection_value(run_id FK, geo_id FK, year, target_class, estimate, lo80, hi80, lo95, hi95)
 
-dashboard_panel(panel_id, geo_id NULLABLE, title, figure JSONB, indicator_ids TEXT[], notes TEXT[],
-                gap_refs TEXT[], built_at)                     -- precomputed by Python, served by Node
-geo_choropleth_cache(indicator_id, period, geo_id, value, class, breaks JSONB, method)
 wms_layer(layer_id PK, title, wms_url, wms_layer, epoch, kind, bbox, attribution, access_note)
-
--- schema `api`: read-only views for the Node backend (one per endpoint family), e.g.
--- api.v_datasets, api.v_documents, api.v_indicators, api.v_indicator_values,
--- api.v_geo_boundaries (ST_AsGeoJSON of pre-simplified geometry), api.v_lulc_zonal
 
 rag_log(query_id PK, ts, question_text, abstained BOOL, abstain_reason, n_citations,
         retrieval_top_score, latency_ms)                     -- no user identifiers stored
@@ -308,32 +285,31 @@ Base path is `/api/v1`. Every response uses the same envelope:
 }
 ```
 
-**Provider** means the person accountable for the content and logic behind the endpoint (data, view, model). **Runs in** shows which service answers. All Node routes are written by Ria. Each reads only the view or table named, which the provider owns. Python routes are written by their provider.
+**Provider** is the person who writes the FastAPI router and the service module behind the endpoint, in `api/app/`. All endpoints are served by the single backend process at `/api/v1`.
 
-| # | Method + path | Provider (content) | Runs in (route author) | Reads | Consumer(s) | Purpose |
-|---|---|---|---|---|---|---|
-| E1 | `GET /health` | Ria | Node (Ria) | pings db, qdrant, ai `/health` | Docker healthcheck, Playwright | Status of db, qdrant, ai, llm |
-| E2 | `GET /repository/datasets` | Sawan | Node (Ria) | `api.v_datasets` | FE Repository page | List catalogued datasets with provenance (filter `component`, `q`) |
-| E3 | `GET /repository/datasets/{dataset_id}` | Sawan | Node (Ria) | `api.v_datasets`, `source` | FE; C3/C4 `meta.sources` links | One dataset with quality flags and cleaning log |
-| E4 | `GET /repository/documents` | Sawan | Node (Ria) | `api.v_documents` | FE Repository page | List documents with legal status and validity metadata |
-| E5 | `GET /repository/documents/{doc_id}` | Sawan | Node (Ria) | `api.v_documents` | FE citation popover | Document metadata |
-| E6 | `GET /repository/documents/{doc_id}/file` | Sawan | Node (Ria) | `storage/documents/{doc_id}.pdf` | FE "open source at page" link | Serve the stored PDF |
-| E7 | `POST /repository/uploads` (SHOULD) | Sawan | Node (Ria), calls E22 | `storage/quarantine/` | FE Upload form | Upload a PDF/CSV; PII gate; returns accepted/rejected |
-| E8 | `POST /search/ask` | Vasu | Python ai (Vasu), proxied by Node | Qdrant, `chunk`, `document` | FE Research Assistant | Question → answer with verified citations or abstention |
-| E9 | `POST /search/retrieve` | Vasu | Python ai (Vasu), proxied | Qdrant | FE "show retrieved passages" toggle; RAG eval harness | Retrieval only (R4: evaluated separately from generation) |
-| E10 | `GET /search/related` (SHOULD) | Vasu | Python ai (Vasu), proxied | Qdrant, `document` | FE Overview panel 4 "Relevant reports and policies"; FE Map district drawer | Related documents for a topic, district or doc_id |
-| E11 | `GET /indicators` | Srujana | Node (Ria) | `api.v_indicators` | FE Dashboard; FE Map indicator picker (`mappable=true`) | Indicator registry with definitions |
-| E12 | `GET /indicators/{indicator_id}/values` | Srujana | Node (Ria) | `api.v_indicator_values` | FE Dashboard tables, CSV export | Values by geo and period, each with as_of |
-| E13 | `GET /dashboard/panels/{panel_id}` | Srujana | Node (Ria) | `dashboard_panel` (precomputed) | FE Dashboard + Overview | Plotly figure JSON + definitions + as_of for one panel |
-| E14 | `GET /geo/boundaries` | Alekhya | Node (Ria) | `api.v_geo_boundaries` (pre-simplified) | FE Map | Simplified GeoJSON for district or mandal level |
-| E15 | `GET /geo/choropleth` | Alekhya | Node (Ria) | `geo_choropleth_cache` (precomputed) | FE Map | GeoJSON features with value, class and legend for one indicator-period |
-| E16 | `GET /geo/layers` | Alekhya | Node (Ria) | `wms_layer` | FE Map layer switcher | WMS layer registry (Bhuvan) with access notes |
-| E17 | `GET /geo/lulc/zonal` | Alekhya | Node (Ria) | `api.v_lulc_zonal` | FE Map district drawer | Class areas per district per year (Esri-IO) |
-| E18 | `GET /geo/lulc/agreement` | Alekhya | Node (Ria) | `lulc_agreement` | FE Map "Map quality" card | Overall agreement + quantity/allocation disagreement |
-| E19 | `GET /projections/models` | Gowthami | Python ai (Gowthami), proxied | `projection_model`, `backtest_metric` | FE Projection page | Available models, training window, backtest metrics |
-| E20 | `POST /projections/run` | Gowthami | Python ai (Gowthami), proxied | `indicator_value`, model artefacts | FE Projection page; FE Overview panel 2 | Scenario projection with intervals and mandatory banner |
-| E21 | `GET /projections/backtest` | Gowthami | Python ai (Gowthami), proxied | `backtest_metric` | FE Projection "How reliable is this?" card | Hindcast metrics incl. QD/AD |
-| E22 | `POST /internal/pii-scan` (internal, not proxied) | Sawan | Python ai (Sawan) | file bytes | Node upload route E7 (Ria) | Returns PII hits for an uploaded file |
+| # | Method + path | Provider | Consumer(s) | Purpose |
+|---|---|---|---|---|
+| E1 | `GET /health` | Ria | Docker healthcheck, Playwright | Status of db, qdrant, llm |
+| E2 | `GET /repository/datasets` | Sawan | FE Repository page | List catalogued datasets with provenance (filter `component`, `q`) |
+| E3 | `GET /repository/datasets/{dataset_id}` | Sawan | FE; C3/C4 `meta.sources` links | One dataset with quality flags and cleaning log |
+| E4 | `GET /repository/documents` | Sawan | FE Repository page | List documents with legal status and validity metadata |
+| E5 | `GET /repository/documents/{doc_id}` | Sawan | FE citation popover | Document metadata |
+| E6 | `GET /repository/documents/{doc_id}/file` | Sawan | FE "open source at page" link | Serve the stored PDF |
+| E7 | `POST /repository/uploads` (SHOULD) | Sawan | FE Upload form | Upload a PDF/CSV; PII gate; returns accepted/rejected |
+| E8 | `POST /search/ask` | Vasu | FE Research Assistant | Question → answer with verified citations or abstention |
+| E9 | `POST /search/retrieve` | Vasu | FE "show retrieved passages" toggle; RAG eval harness | Retrieval only (R4: evaluated separately from generation) |
+| E10 | `GET /search/related` (SHOULD) | Vasu | FE Overview panel 4 "Relevant reports and policies"; FE Map district drawer | Related documents for a topic, district or doc_id |
+| E11 | `GET /indicators` | Srujana | FE Dashboard; FE Map indicator picker (`mappable=true`) | Indicator registry with definitions |
+| E12 | `GET /indicators/{indicator_id}/values` | Srujana | FE Dashboard tables, CSV export | Values by geo and period, each with as_of |
+| E13 | `GET /dashboard/panels/{panel_id}` | Srujana | FE Dashboard + Overview | Plotly figure JSON + definitions + as_of for one panel |
+| E14 | `GET /geo/boundaries` | Alekhya | FE Map | Simplified GeoJSON for district or mandal level |
+| E15 | `GET /geo/choropleth` | Alekhya | FE Map | GeoJSON features with value, class and legend for one indicator-period |
+| E16 | `GET /geo/layers` | Alekhya | FE Map layer switcher | WMS layer registry (Bhuvan) with access notes |
+| E17 | `GET /geo/lulc/zonal` | Alekhya | FE Map district drawer | Class areas per district per year (Esri-IO) |
+| E18 | `GET /geo/lulc/agreement` | Alekhya | FE Map "Map quality" card | Overall agreement + quantity/allocation disagreement |
+| E19 | `GET /projections/models` | Gowthami | FE Projection page | Available models, training window, backtest metrics |
+| E20 | `POST /projections/run` | Gowthami | FE Projection page; FE Overview panel 2 | Scenario projection with intervals and mandatory banner |
+| E21 | `GET /projections/backtest` | Gowthami | FE Projection "How reliable is this?" card | Hindcast metrics incl. QD/AD |
 
 ### 5.1 Key examples (abridged; full examples in YAML)
 
@@ -407,15 +383,12 @@ The sentence text and quote are illustrative. The real text comes from the corpu
 
 | Interface | Provider | Consumer | Form |
 |---|---|---|---|
-| `api.v_*` SQL views (`db/views/*.sql`): one file per view, owned by the content provider in §5 | Sawan, Srujana, Alekhya | Ria (Node routes) | SQL; column names = contract field names, so Node maps rows 1:1. A view change needs a PR approved by Ria. |
-| `indicator_value` table | Srujana | Alekhya (choropleth cache builder), Gowthami (training extract) | DB table, read via SQLAlchemy in Python pipelines |
-| `dashboard_panel` table (`panel_id, geo_id, title, figure JSONB, indicator_ids[], notes[], gap_refs[], built_at`) | Srujana (Alekhya for `rainfall_context`, `state_comparison` visual) | Ria (E13) | Written by `pipelines/c3_panels/build_panels.py` |
-| `geo_choropleth_cache` (`indicator_id, period, geo_id, value, class, breaks JSONB, method`) | Alekhya | Ria (E15) | Written by `pipelines/c4_geo/build_choropleth.py` for every mappable indicator × period |
+| `indicator_value` table + `services/indicators.get_values()` | Srujana | Alekhya (choropleth service), Gowthami (training extract) | Python function in `api/app/services/indicators.py`, same signature as E12 |
 | `geo_unit`, `geo_alias` tables | Alekhya | Srujana (joins), Sawan (LULC zonal), Gowthami | DB tables, created by `db/migrations/002_geo.sql` |
 | `chunks.jsonl` (`chunk_id, doc_id, section_path, page_start, page_end, text, is_ocr`) | Sawan | Vasu (`pipelines/c2_index`) | File in `data/processed/chunks/`, one line per chunk |
 | `lulc_zonal.parquet`, `agreement_samples.parquet` | Sawan | Alekhya | Files in `data/processed/lulc/` |
-| AI service base URL `AI_URL=http://ai:8001` and the rule that `/api/v1/search/*` → `ai:/search/*`, `/api/v1/projections/*` → `ai:/projections/*` | Ria | Vasu, Gowthami | Env var + proxy config. The AI service must return the full envelope itself. |
 | `documents_manifest.csv` | Sawan | Vasu (payload), Ria (Repository page) | File plus `document` table |
+| `envelope()` response helper in `api/app/envelope.py` | Ria | all router authors | Shared helper producing `{data, meta, guardrail}`; routers must use it |
 
 ---
 
@@ -423,15 +396,15 @@ The sentence text and quote are illustrative. The real text comes from the corpu
 
 | Guardrail | Where | Mechanism | Test (owner) |
 |---|---|---|---|
-| **Citation check** (G5, R4–R5) | C2, Python `ai/app/search/verify.py` | 1. The LLM must return JSON `[{text, citations:[chunk_id]}]` and may cite only retrieved chunk IDs.<br>2. The verifier drops any sentence that has no citation, cites an ID that was not retrieved, or has NLI entailment probability < 0.5 against the concatenated cited chunks (`nli-deberta-v3-small`).<br>3. Quotes shown to the user are exact substrings of the stored chunk. | 40-question AP land-law test set (`eval/rag_testset.jsonl`): citation precision ≥ 0.9 on answered items (Vasu) |
+| **Citation check** (G5, R4–R5) | C2 `api/app/services/rag/verify.py` | 1. The LLM must return JSON `[{text, citations:[chunk_id]}]` and may cite only retrieved chunk IDs.<br>2. The verifier drops any sentence that has no citation, cites an ID that was not retrieved, or has NLI entailment probability < 0.5 against the concatenated cited chunks (`nli-deberta-v3-small`).<br>3. Quotes shown to the user are exact substrings of the stored chunk. | 40-question AP land-law test set (`eval/rag_testset.jsonl`): citation precision ≥ 0.9 on answered items (Vasu) |
 | **Abstention** (R5) | C2 | Abstain when any of these holds: (a) max rerank score < τ, with τ calibrated on the test set; (b) after verification, < 1 supported sentence or < 60% of sentences survive; (c) the question asks for advice on a specific person's or parcel's case (rule + LLM classifier), in which case the response says "not legal advice". Abstentions return the top passages so the user can read the sources directly. | 10 of 40 test questions are unanswerable from the corpus; abstention recall ≥ 0.8 and false-abstention ≤ 0.2 (Vasu) |
 | **Validity metadata** (R5) | C1 + C2 | Every citation carries `legal_status`, `effective_from` and `status_checked_on`. A warning is added if a cited document is `amended`, `repealed`, `unknown` or `Other-State`. Every answer includes "Research demo, not legal advice". | Unit test on warning rules (Vasu) |
-| **Indicator definitions and dates** (G4, R1, R6) | C3 Python panel builder + DB constraint + Node response validation | `indicator.definition`, `unit`, `denominator` and `indicator_value.as_of_date` are `NOT NULL`. `pipelines/c3_panels/build_panels.py` raises an error if any indicator in a figure lacks them. Node's response validator rejects any panel whose `indicators[]` items miss `definition`/`unit`/`as_of`. `not_comparable_with` pairs are never put on one axis. Audit values (`category=audit`) are only rendered in the audit card. | pytest: every row in `dashboard_panel` has a definition and as_of for every trace (Srujana); Jest: E13 rejects a fixture panel without them (Ria); Playwright checks the footer is visible (Ria) |
+| **Indicator definitions and dates** (G4, R1, R6) | C3 `api/app/services/indicators.py` + `services/dashboard.py` panel builder + DB constraint | `indicator.definition`, `unit`, `denominator` and `indicator_value.as_of_date` are `NOT NULL`. The panel builder raises an error if any indicator in a figure lacks them. `not_comparable_with` pairs are never put on one axis. Audit values (`category=audit`) are only rendered in the audit card. | pytest: every `/dashboard/panels/*` response has a definition and as_of for every trace (Srujana); Playwright checks the footer is visible (Ria) |
 | **LU vs LC separation** (G6, R7) | C4 + C5 | DES land-use and satellite land-cover values never share an axis. The crosswalk relation (`exact/partial/none`) is shown next to any comparison. | pytest (Alekhya) |
 | **Accuracy + quantity/allocation disagreement** (G7, R8) | C4, Python `pipelines/c4_geo/agreement.py` (offline, result stored in `lulc_agreement`) | From the stratified sample: confusion matrix *n_ij* converted to proportions *p_ij* with stratum weights. Overall agreement = Σ p_ii. Quantity disagreement Q = ½ Σ_j \|p_+j − p_j+\|. Allocation disagreement A = (1 − Σ p_ii) − Q (Pontius & Millones 2011). Labelled "inter-product agreement" because no field reference data exist (`reference_is_ground_truth=false`). | Unit test on a hand-computed 3×3 matrix (Alekhya) |
-| **Projection QD/AD + error** (G7, R9) | C5, Python `ai/app/projections/backtest.py` | Rolling-origin hindcast (train 2014–2018, test 2019–2021; and train 2014–2019, test 2020–2021). The metrics are MAE, RMSE, 80% interval coverage, and Q/A disagreement on the district × class area matrix, with districts as "locations": D = ½ Σ_dc \|P_dc − O_dc\| / T, Q = ½ Σ_c \|Σ_d P_dc − Σ_d O_dc\| / T, A = D − Q. A naive persistence baseline is reported next to each model, and a model is offered only if it beats the baseline. | Unit test + backtest report (Gowthami) |
-| **"Projection, not causal" banner** (G8, R9) | C5 Python router + Node proxy check | `guardrail.banner` is always set by the Python service for every `/projections/*` response. The Node proxy also checks it and replaces any response without a banner with a 500. The frontend renders it as a non-dismissable banner above the chart. Horizon ≤ 2030. Scenario inputs are echoed in `assumptions`. The UI never uses the words "impact" or "effect". | pytest: banner present on every response (Gowthami); Jest: proxy rejects banner-less fixture; Playwright: banner visible (Ria) |
-| **No personal identifiers** (G9, R10) | C1 Python ingest + `ai` `/internal/pii-scan` (E22), called by the Node upload route | 1. Ingest only from the allow-list in `pipelines/c1_ingest/allowlist.yaml`. All of these are aggregates at district level or above, or statutes.<br>2. A PII scanner runs on every text and CSV: Aadhaar (12 digits + Verhoeff check), PAN, Indian mobile numbers, email, and "S/o / W/o / D/o + name" patterns. Any hit blocks the file (`pii_status=blocked`).<br>3. No RoR, owner names or survey-number-level records are ingested.<br>4. `rag_log` stores no user identifiers. | pytest with synthetic PII fixtures (Sawan) |
+| **Projection QD/AD + error** (G7, R9) | C5 `api/app/services/projections/backtest.py` | Rolling-origin hindcast (train 2014–2018, test 2019–2021; and train 2014–2019, test 2020–2021). The metrics are MAE, RMSE, 80% interval coverage, and Q/A disagreement on the district × class area matrix, with districts as "locations": D = ½ Σ_dc \|P_dc − O_dc\| / T, Q = ½ Σ_c \|Σ_d P_dc − Σ_d O_dc\| / T, A = D − Q. A naive persistence baseline is reported next to each model, and a model is offered only if it beats the baseline. | Unit test + backtest report (Gowthami) |
+| **"Projection, not causal" banner** (G8, R9) | C5 router | `guardrail.banner` is always set by the server for every `/projections/*` response. The frontend renders it as a non-dismissable banner above the chart. Horizon ≤ 2030. Scenario inputs are echoed in `assumptions`. The UI never uses the words "impact" or "effect". | pytest: banner present on every response (Gowthami); Playwright: banner visible (Ria) |
+| **No personal identifiers** (G9, R10) | C1 `pipelines/c1_ingest` + `api/app/services/ingest/pii.py` (used by the E7 upload router) | 1. Ingest only from the allow-list in `pipelines/c1_ingest/allowlist.yaml`. All of these are aggregates at district level or above, or statutes.<br>2. A PII scanner runs on every text and CSV: Aadhaar (12 digits + Verhoeff check), PAN, Indian mobile numbers, email, and "S/o / W/o / D/o + name" patterns. Any hit blocks the file (`pii_status=blocked`).<br>3. No RoR, owner names or survey-number-level records are ingested.<br>4. `rag_log` stores no user identifiers. | pytest with synthetic PII fixtures (Sawan) |
 
 ---
 
@@ -442,7 +415,7 @@ The sentence text and quote are illustrative. The real text comes from the corpu
 | ID | Item | Owner |
 |---|---|---|
 | M1 | Catalogue tables `source/dataset/document` populated for all ingested files, with licence, as_of, sha256 and retrieved_at | Sawan |
-| M2 | `api.v_datasets`, `api.v_documents` views + `storage/documents/` layout backing E2–E6 | Sawan |
+| M2 | `routers/repository.py` + `services/repository.py`: E2–E6 repository endpoints over the catalogue tables and `storage/documents/` | Sawan |
 | M3 | 16 MUST documents extracted, OCR'd where flagged, section-chunked into `chunks.jsonl`, with `documents_manifest.csv` (legal status, dates) | Sawan |
 | M4 | LULC zonal stats (Esri-IO 2017–2023) + WorldCover 2021 agreement sample for 4 focus districts | Sawan |
 | M5 | PII gate on ingest + allow-list + data quality report | Sawan |
@@ -450,17 +423,15 @@ The sentence text and quote are illustrative. The real text comes from the corpu
 | M7 | Citation verifier + abstention + validity warnings | Vasu |
 | M8 | 40-question RAG test set + evaluation report (Recall@5, citation precision, abstention) | Vasu |
 | M9 | Cleaned LUS (2014+), DILRMP, PIB/SVAMITVA, audit, wasteland, Census context loaded to `indicator_value` with definitions | Srujana |
-| M10 | `api.v_indicators`, `api.v_indicator_values` views + `dashboard_panel` rows for at least 4 panels: (a) historical LUS trend, (b) RoR computerised vs map-linked (AP vs India), (c) SVAMITVA stage funnel AP vs India, (d) field audit observations card | Srujana |
+| M10 | E11–E13 routers + `services/indicators.py`/`services/dashboard.py` with at least 4 dashboard panels: (a) historical LUS trend, (b) RoR computerised vs map-linked (AP vs India), (c) SVAMITVA stage funnel AP vs India, (d) field audit observations card | Srujana |
 | M11 | Data dictionary (`docs/data_dictionary.md`) | Srujana |
-| M12 | `geo_unit`/`geo_alias` loaded (13 districts) + `api.v_geo_boundaries` + `geo_choropleth_cache` backing E14, E15 | Alekhya |
-| M13 | `wms_layer` rows (3 Bhuvan AP LULC epochs) + `api.v_lulc_zonal` + `lulc_agreement` (OA, QD, AD) + LU/LC crosswalk, backing E16–E18 | Alekhya |
+| M12 | `geo_unit`/`geo_alias` loaded (13 districts) + `routers/geo.py` with E14 boundaries and E15 choropleth (class breaks computed in `services/geo/choropleth.py`) | Alekhya |
+| M13 | `wms_layer` rows (3 Bhuvan AP LULC epochs) + E16–E18: zonal service over `lulc_zonal`, `lulc_agreement` (OA, QD, AD), LU/LC crosswalk | Alekhya |
 | M14 | C5 backtest + model selection vs persistence baseline, Python routers E19–E21, banner, horizon cap | Gowthami |
 | M15 | Model card (data, features, metrics, limitations, disclaimer) | Gowthami |
-| M16 | Node.js backend: all Node routes (E1–E7, E11–E18), proxy to `ai`, response validation against the contract, envelope, CORS; `api_contract.yaml` ownership; Prism mocks | Ria |
-| M17 | Next.js app shell + pages: Overview ("Final dashboard", the 4-panel layout in the capstone PDF), Repository, Research Assistant, Dashboard, Map | Ria |
+| M16 | FastAPI app shell: `api/app/main.py`, envelope helper, E1 `/health`, CORS, Dockerfile; `api_contract.yaml` ownership; Prism mocks; contract tests harness wiring | Ria |
+| M17 | Next.js app shell + pages: Overview ("Final dashboard", the 4-panel layout in the capstone PDF), Repository, Research Assistant, Dashboard, Map, Projection | Ria |
 | M18 | `docker compose up --build` brings up the whole stack with seeded data; Playwright smoke test; integration checklist | Ria |
-| M19 | Python AI service shell (`ai/`: FastAPI app, envelope helper, `/health`, Dockerfile, model download at build) | Vasu |
-| M20 | Projection page in the Next.js app (chart with intervals, scenario inputs, non-dismissable banner, backtest card), built inside Ria's app shell | Gowthami |
 
 ### SHOULD
 
@@ -508,10 +479,10 @@ The sentence text and quote are illustrative. The real text comes from the corpu
 | E-5 Reliability of AI answers (hallucination control) | Brief guardrails; review G5/R3–R5 | Citation check, abstention, test-set metrics | M7, M8 (Vasu) |
 | E-6 Interactive GIS visualisation | PDF objective 5; dashboard panel 3 "Interactive Map" | Choropleth + Bhuvan LULC layers + district drawer | M12, M13 (Alekhya); Map page (Ria) |
 | E-7 Map validity (accuracy + QD/AD) | Brief guardrails; review G7/R8 | Agreement card with OA, QD, AD | M4 (Sawan), M13 (Alekhya) |
-| E-8 ML trend prediction with evaluation | PDF ML module; dashboard panel 2 "Future Estimates (ML)" | Backtested projection with intervals | M14, M15, M20 (Gowthami) |
+| E-8 ML trend prediction with evaluation | PDF ML module; dashboard panel 2 "Future Estimates (ML)" | Backtested projection with intervals | M14, M15 (Gowthami); Projection page (Ria) |
 | E-9 Policy support / simulation, labelled as estimates | PDF objectives 4 and 6 | Scenario input in E20 + banner; confounder context (S8) | M14 (Gowthami), S8 (Alekhya) |
 | E-10 Evidence-based caution (definitions, dates, not causal) | PDF objective 4 ("must account for other factors"); review G4/G8 | Indicator metadata enforcement, banner, audit separation | M10 (Srujana), M14 (Gowthami) |
 | E-11 Privacy and responsible data use | Brief ("no personal identifiers"); PDF note on DILRMP/Census; review G9/R10 | PII gate, allow-list, minimisation | M5 (Sawan) |
-| E-12 Working integrated system and architecture | PDF architecture diagram | Single compose stack, Node backend + Python AI service, contract-first API | M16, M17, M18 (Ria), M19 (Vasu) |
+| E-12 Working integrated system and architecture | PDF architecture diagram | Single compose stack, single FastAPI backend, contract-first API | M16, M17, M18 (Ria) |
 | E-13 Use of the six named external sources | PDF "External data sources" A–F | A DILRMP (C3), B Bhuvan (C4), C DES LUS (C3/C5), D OGD (C3 wasteland), E Census (C3 context), F DoLR/NGDRS (C2 corpus #7–12) | M1, M9, M13 |
 | E-14 Demo quality (7–10 min) | Assumed | Demo script in `docs/team_overview.md` | M18 (Ria) |

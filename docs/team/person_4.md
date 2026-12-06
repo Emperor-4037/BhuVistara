@@ -1,7 +1,7 @@
 # Person 4
 
 ## 1. Name and role
-**Gowthami**: ML engineer with Android/React experience, and owner of the **C5 land-use trend projection**, plus the Projection page and the PWA.
+**Gowthami**: ML engineer with Android/React experience, and owner of the **C5 land-use trend projection**. COULD: PWA configuration.
 
 ## 2. What they are responsible for
 - The C5 model:
@@ -9,10 +9,10 @@
   - rolling-origin backtest against a persistence baseline, with MAE, RMSE, interval coverage and **quantity/allocation disagreement** (G7, R9);
   - scenario inputs;
   - horizon cap at 2030.
-- The Python routers E19–E21 inside the AI service, which always set the **"projection, not causal" banner** (G8, R9).
+- The FastAPI router **`routers/projections.py`** (E19–E21) in the shared backend, which always sets the **"projection, not causal" banner** (G8, R9).
 - The model card.
-- The **Projection page** in the Next.js app (M20). COULD: PWA configuration (K3).
-- MUST items owned: M14, M15, M20. SHOULD: S9. COULD: K3.
+- COULD: PWA configuration for the Next.js app (K3).
+- MUST items owned: M14, M15. SHOULD: S9. COULD: K3.
 
 ## 3. What they will work on
 
@@ -23,9 +23,9 @@
 | 3 | Backtest | Rolling origin: train 2014–2018 → test 2019–2021, and train 2014–2019 → test 2020–2021. For each model, class and district compute MAE, RMSE and 80% coverage. On the district × class area matrix compute D = ½Σ\|P−O\|/T, Q = ½Σ_c\|ΣP−ΣO\|/T, A = D − Q. Select a model per target only if it beats persistence on MAE; otherwise serve persistence and say so. | Tasks 1–2 | `backtest_metric` rows; `docs/c5_backtest_report.md` |
 | 4 | Projection runs | Precompute baseline runs (no scenario) for the state and the 4 focus districts up to 2030, and store them in `projection_run` / `projection_value`. Live runs with a scenario are computed on request (fast, small models). | Selected models | `projection_*` rows; model artefacts in `data/processed/c5/models/` |
 | 5 | Scenario logic | `annual_shift_pp` (−1 to +1 pp/yr) is moved from `shift_from` to `target_class`, applied on top of the model path, with intervals shifted accordingly. Inputs are echoed in `assumptions`. No "impact" or "effect" wording. Reject `horizon_end > 2030` with 422. | Task 4 | Scenario function + pytest |
-| 6 | Routers E19–E21 | In `ai/app/projections/` (Vasu's service shell): return the full envelope; `guardrail.banner` set on **every** response, including errors; `meta.as_of` = last training period; include the Plotly `figure` (observed, estimate, 80/95 bands, a vertical line at the last observed year). | Tasks 3–5; contract | Router + pytest (banner present on all responses; 422 cases) |
+| 6 | Router E19–E21 | `api/app/routers/projections.py` + `services/projections/`, mounted in Ria's app shell: use `envelope()`; `guardrail.banner` set on **every** response, including errors; `meta.as_of` = last training period; include the Plotly `figure` (observed, estimate, 80/95 bands, a vertical line at the last observed year). | Tasks 3–5; contract | Router + pytest (banner present on all responses; 422 cases) |
 | 7 | Model card | Data used (with dataset_ids), period, features, models, backtest table, known limitations, and disclaimer text. Limitations to cover: 8 annual points; reporting-area changes; 2022 reorganisation; no drivers modelled; land use, not land cover; rainfall is an unmodelled confounder. | Tasks 1–6 | `docs/model_card_c5.md` (linked by E19 `model_card_url`) |
-| 8 | Projection page (M20) | Next.js page inside Ria's shell, using shared components: district and target pickers, scenario slider, horizon (≤ 2030), chart from `figure`, non-dismissable `<GuardrailBanner>`, assumptions list, and a "How reliable is this?" card from E21 (MAE vs baseline, coverage, QD/AD in plain language). | E19–E21; Ria's components | `frontend/app/projection/` |
+| 8 | Projection page spec + review | Write the page brief for Ria (pickers, scenario slider, horizon ≤ 2030, bands, non-dismissable banner, assumptions, reliability card with MAE vs baseline, coverage, QD/AD in plain language) and review her implementation against it. | E19–E21 | `docs/c5_projection_page_brief.md`; review sign-off |
 | 9 | SHOULD: land-cover series | Show Esri-IO built-area share 2017–2023 (read from `lulc_zonal` in Python) beside the LUS projection, on a separate axis labelled "land cover (satellite)". It is not used as a training target. | Sawan's `lulc_zonal`; Alekhya's crosswalk | Extra trace in `figure` |
 | 10 | COULD: PWA | Next.js PWA manifest, icons and an offline shell for Overview, Dashboard and Map (read-only cached responses). | Ria's app | `frontend/public/manifest.json`, service worker config |
 
@@ -48,20 +48,20 @@
 
 ## 5. What they provide to others and what they need from others
 **Provides**
-- E19–E21 (via the Node proxy) → Ria (Overview panel 2), and the Projection page.
+- E19–E21 → Ria (frontend, Overview panel 2, Projection page).
 - `docs/model_card_c5.md` and the backtest report → everyone (demo, README).
 - PWA config → Ria (COULD).
 
 **Needs**
 - **Srujana:** `indicator_value` LUS shares 2014–2021 (M9).
-- **Vasu:** the AI service shell (M19) to mount the `projections` router.
-- **Ria:** the proxy, frontend shell components, and `<GuardrailBanner>`.
+- **Ria:** the FastAPI app shell (`api/app/main.py`) to mount `routers/projections.py`.
+- **Ria:** the frontend shell components, `<GuardrailBanner>`, and the Projection page implementing your brief.
 - **Sawan / Alekhya:** `lulc_zonal` + crosswalk (SHOULD S9 only).
 
 ## 6. Deliverables
 **D1. Backtested projection service (M14)**
 - [ ] Persistence, linear and damped models backtested; selection rule applied.
-- [ ] E19–E21 pass contract validation through the Node proxy.
+- [ ] E19–E21 pass contract validation.
 - [ ] The banner is present on 100% of responses (pytest), and horizon > 2030 returns 422.
 - [ ] QD/AD, MAE, RMSE and coverage are stored in `backtest_metric`.
 
@@ -69,9 +69,9 @@
 - [ ] Lists the data, features, metrics vs baseline, limitations and disclaimer.
 - [ ] Linked from E19.
 
-**D3. Projection page (M20)**
-- [ ] Non-dismissable banner above the chart; assumptions are visible; the reliability card shows the metrics.
-- [ ] Works at 375 px width.
+**D3. Projection page brief + review**
+- [ ] `docs/c5_projection_page_brief.md` covers pickers, slider, bands, banner, assumptions and the reliability card.
+- [ ] Ria's implementation reviewed and signed off.
 
 **D4. SHOULD / COULD (S9, K3)**
 - [ ] The land-cover series is on a separate, labelled axis.

@@ -7,8 +7,8 @@ Design and team split for the capstone prototype "National Digital Platform for 
 | File | Content |
 |---|---|
 | [`docs/system_design.md`](docs/system_design.md) | Architecture diagram, tech stack, data model, dataset → component mapping and cleaning, API summary + examples, guardrails, MUST/SHOULD/COULD scope, rubric coverage |
-| [`api_contract.yaml`](api_contract.yaml) | OpenAPI 3.0.3 contract: 22 operations, each with `x-provider`, `x-runs-in` and `x-consumers`. Validated with `openapi-spec-validator`. Mock it with `npx @stoplight/prism-cli mock api_contract.yaml` |
-| [`docs/team/person_1.md`](docs/team/person_1.md) | Ria: Node.js backend, Next.js frontend, integration and QA lead |
+| [`api_contract.yaml`](api_contract.yaml) | OpenAPI 3.0.3 contract: 21 operations, each with `x-provider` and `x-consumers`. Validated with `openapi-spec-validator`. Mock it with `npx @stoplight/prism-cli mock api_contract.yaml` |
+| [`docs/team/person_1.md`](docs/team/person_1.md) | Ria: FastAPI app shell, Next.js frontend, integration and QA lead |
 | [`docs/team/person_2.md`](docs/team/person_2.md) | Srujana: C3 governance dashboard, tabular data |
 | [`docs/team/person_3.md`](docs/team/person_3.md) | Alekhya: C4 GIS map, crosswalk, agreement metrics |
 | [`docs/team/person_4.md`](docs/team/person_4.md) | Gowthami: C5 projection, Projection page, PWA |
@@ -30,12 +30,8 @@ Inputs read: `Details/` (capstone PDF incl. architecture and example-dashboard f
 8. **No data for the "land acquisition processing time" simulation** example in the capstone PDF.
 
 ## Assumptions (simplest option chosen)
-1. **Language split (user instruction):**
-   - The request-serving backend is **JavaScript**: Node.js 20 + Express, plain JS.
-   - The AI parts (C2 RAG, C5 ML, plus the PII scanner, which reuses PDF tooling) are **Python** in one FastAPI service behind the Node proxy.
-   - Offline data pipelines are also Python, because every data owner's profile lists only Python tooling. They do not serve requests.
-   - Node routes contain no data logic. They read owner-maintained SQL views and precomputed tables.
-2. **Ria writes all Node routes.** She is the only profile with Express/JS backend skills. To balance her load, Gowthami builds the Projection page (her profile lists React Native/PWA), and the Node routes are thin, generic view readers.
+1. **Language split (user instruction, revised 6 Dec 2026):** the whole backend is **Python + FastAPI** — one process, one router per component, covering C1/C3/C4 endpoints, C2 RAG, C5 ML and the PII scanner. Offline data pipelines are Python batch jobs. Only the browser UI is JavaScript (Next.js/React).
+2. **Each owner writes their own FastAPI router and services** (`api/app/routers/*.py`). Ria owns only the app shell (`main.py`, envelope, `/health`, Dockerfile), the contract, the frontend and integration. This distributes the backend work across the team instead of concentrating it in one person.
 3. **Plotly instead of Power BI.** Panels are Plotly JSON built in Python and rendered by `react-plotly.js`. This avoids Power BI licensing and embedding, and Srujana and Alekhya list Plotly.
 4. **Qdrant**, not pgvector (`sih26019/db/schema.sql` uses pgvector). Qdrant is in Vasu's profile and experience.
 5. **LLM = Gemini API by default** (configurable; OpenAI as alternative). An API key is required at demo time. **Embeddings and NLI run locally.**
@@ -62,16 +58,16 @@ Inputs read: `Details/` (capstone PDF incl. architecture and example-dashboard f
 5. Which LLM API key and quota the team can use on demo day, and whether the venue has internet (Bhuvan WMS and the LLM need it; screenshots are the fallback).
 6. Is the capstone PDF's policy-simulation example (land-acquisition processing time) expected? If yes, a data source is needed; currently only the LUS scenario slider is in scope.
 7. Should land disputes be in scope? It would need a clean NJDG export.
-8. Ria carries the widest surface (Node routes + frontend + integration). If the timeline is tight, the first item to drop is the SHOULD upload flow (E7/E22). Second is role views (K4).
+8. Ria carries the widest surface (app shell + frontend + integration). If the timeline is tight, the first item to drop is the SHOULD upload flow (E7). Second is role views (K4).
 
 ## Final check (performed 3 Dec 2026)
 - **Every MUST item has exactly one owner:**
   - M1–M5 Sawan
-  - M6–M8, M19 Vasu
+  - M6–M8 Vasu
   - M9–M11 Srujana
   - M12–M13 Alekhya
-  - M14–M15, M20 Gowthami
+  - M14–M15 Gowthami
   - M16–M18 Ria
-- **Every component has one owner:** C1 Sawan, C2 Vasu, C3 Srujana, C4 Alekhya, C5 Gowthami; Node backend, frontend and integration Ria.
-- **Every API endpoint has a provider and a consumer:** a script over `api_contract.yaml` asserts that all 22 operations have `x-provider`, `x-runs-in` and `x-consumers`, and the spec passes `openapi-spec-validator`. `docs/system_design.md` §5 lists E1–E22 with the same providers and consumers.
+- **Every component has one owner:** C1 Sawan, C2 Vasu, C3 Srujana, C4 Alekhya, C5 Gowthami; API shell, frontend and integration Ria.
+- **Every API endpoint has a provider and a consumer:** a script over `api_contract.yaml` asserts that all 21 operations have `x-provider` and `x-consumers`, and the spec passes `openapi-spec-validator`. `docs/system_design.md` §5 lists E1–E21 with the same providers and consumers.
 - **Every derived rubric line maps to a deliverable:** E-1…E-14 in `docs/system_design.md` §8 each cite MUST/SHOULD items with an owner, and the demo script in `docs/team_overview.md` §5 covers every rubric line.
