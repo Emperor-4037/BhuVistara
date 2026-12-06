@@ -218,7 +218,7 @@ files:
   - C4
   kind: file
 - dataset_id: ds_fig1_data
-  path: ../../Research_paper/paper/figures/fig1_data.csv
+  path: ../Research_paper/paper/figures/fig1_data.csv
   as_of_date: '2026-11-20'
   as_of_basis: published
   licence: to-verify
@@ -227,7 +227,7 @@ files:
   - C3
   kind: file
 - dataset_id: ds_authors_calculations
-  path: ../../Research_paper/paper/figures/authors_calculations.csv
+  path: ../Research_paper/paper/figures/authors_calculations.csv
   as_of_date: '2026-12-03'
   as_of_basis: published
   licence: to-verify
@@ -380,7 +380,7 @@ files:
   - C2
   kind: document
 - dataset_id: review_bhuvistara_2026
-  path: ../../Research_paper/paper/main.pdf
+  path: ../Research_paper/paper/main.pdf
   as_of_date: '2026-12-31'
   as_of_basis: published
   licence: team-own
@@ -397,6 +397,78 @@ files:
   - C1
   - C2
   kind: document
+- dataset_id: ds_cleaned_ror
+  root: data
+  path: cleaned Datasets/cleaned_ror.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  temporal_coverage: '2026-12 snapshot'
+  spatial_coverage: India States/UTs
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_cleaned_survey
+  root: data
+  path: cleaned Datasets/cleaned_survey.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  temporal_coverage: '2026-12 snapshot'
+  spatial_coverage: India States/UTs
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_cleaned_mrr
+  root: data
+  path: cleaned Datasets/dilrmp_mrr_cleaned.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  temporal_coverage: '2026-12 snapshot'
+  spatial_coverage: India States/UTs
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_cleaned_forest_cover_isfr2019
+  root: data
+  path: cleaned Datasets/forest_cover_isfr2019_state_cleaned.xlsx
+  as_of_date: '2019-12-31'
+  as_of_basis: published
+  licence: to-verify
+  temporal_coverage: '2019'
+  spatial_coverage: India States/UTs
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_cleaned_india_land_indicators
+  root: data
+  path: cleaned Datasets/india_land_indicators_processed.xlsx
+  as_of_date: '2024-12-31'
+  as_of_basis: published
+  licence: to-verify
+  temporal_coverage: '2001-2024'
+  spatial_coverage: India
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_cleaned_ap_icrisat_dld
+  root: data
+  path: cleaned Datasets/ap_icrisat_dld_processed.xlsx
+  as_of_date: '2017-06-30'
+  as_of_basis: published
+  licence: to-verify
+  temporal_coverage: '1966-2017'
+  spatial_coverage: Andhra Pradesh (1966 district boundaries)
+  component_tags:
+  - C1
+  - C3
+  kind: file
 exclusions:
 - path: Raw_Datasets/02_Extra_Research_Datasets/ogd/ogd_file_035955c9-c980-419f-bb33-692fb6a73350.csv
   reason: OGD Water Bodies RESTRICTED-PII

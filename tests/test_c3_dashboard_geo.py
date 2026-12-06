@@ -57,3 +57,35 @@ def test_choropleth_2021_colours_13_districts():
  assert sum(1 for f in d['features'] if f['properties']['value'] is not None)==13
  assert d['vintage_epoch']=='2014-13dist' and len(d['legend']['breaks'])==4
  with pytest.raises(HTTPException): choropleth('lus_non_agri_share','2022')
+
+def test_cleaned_tables_feed_indicators_with_checked_values():
+ iv=pd.read_parquet('data/processed/c3/indicator_value.parquet')
+ def v(i,g,p): return float(iv[(iv.indicator_id==i)&(iv.geo_id==g)&(iv.period_label==p)].value.iloc[0])
+ assert round(v('dilrmp_survey_final_promulgation_pct','AP-S-28','2026-12'),2)==44.81
+ assert round(v('dilrmp_survey_final_promulgation_pct','IN','2026-12'),2)==5.41
+ assert round(v('dilrmp_mrr_completed_pct','AP-S-28','2026-12'),2)==13.52
+ assert round(v('forest_cover_isfr2019_pct','AP-S-28','2019'),2)==17.88
+ assert round(v('forest_cover_isfr2019_pct','IN','2019'),2)==21.67
+ assert 0<v('dilrmp_ror_female_owner_share_pct','AP-S-28','2026-12')<50
+ ic=iv[iv.indicator_id.str.startswith('icrisat_ap_')]
+ assert set(ic.geo_id)=={'AP-S-28'} and ic.period_label.astype(int).max()==2017
+ wb=iv[iv.indicator_id.str.startswith('wb_')]
+ assert set(wb.geo_id)=={'IN'} and wb.value.notna().all()
+
+def test_aadhaar_and_unreliable_ror_link_columns_not_emitted():
+ from api.app.services.indicators import registry
+ ids=[r['indicator_id'] for r in registry()]
+ assert not [i for i in ids if 'aadhaar' in i]
+ assert not [i for i in ids if i.startswith('dilrmp_ror_linked')]
+
+def test_forest_indicators_declared_not_comparable_and_guarded():
+ from api.app.services.indicators import get_indicator
+ lus=get_indicator('lus_forests_share')
+ assert {'forest_cover_isfr2019_pct','wb_forest_area_pct'} <= set(lus['not_comparable_with'])
+ with pytest.raises(HTTPException): guard('state_comparison',[get_indicator('lus_forests_share'),get_indicator('forest_cover_isfr2019_pct')])
+
+def test_new_dashboard_panels_validate():
+ c=client()
+ for p in ['survey_progress','india_land_context','ap_crop_context']:
+  rr=c.get('/api/v1/dashboard/panels/'+p); assert_schema(rr,'Panel')
+  d=rr.json()['data']; assert d['indicators'] and any(t.get('y') and any(y is not None for y in t['y']) for t in d['figure']['data'])

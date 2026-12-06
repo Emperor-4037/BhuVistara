@@ -479,7 +479,8 @@ paths:
       summary: Plotly figure JSON + definitions + as-of for one panel
       description: |
         MUST panel_ids: lus_trend, ror_map_linkage, svamitva_stages, field_audit.
-        SHOULD: state_comparison, rainfall_context (Alekhya). The server refuses to
+        SHOULD: state_comparison, rainfall_context (Alekhya), survey_progress,
+        india_land_context, ap_crop_context. The server refuses to
         build a panel whose indicators lack definition/unit/as_of.
       x-provider: Srujana
       x-consumers:

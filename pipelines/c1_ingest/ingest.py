@@ -9,7 +9,7 @@ import fitz
 import pandas as pd
 import yaml
 
-from api.app.config import DATASETS_ROOT, PROCESSED_ROOT, PROJECT_ROOT, STORAGE_ROOT
+from api.app.config import DATA_ROOT, DATASETS_ROOT, PROCESSED_ROOT, PROJECT_ROOT, STORAGE_ROOT
 from api.app.services.ingest.pii import scan_file, blocking_hits, review_hits
 
 C1_OUT = PROCESSED_ROOT / "c1"
@@ -19,8 +19,9 @@ HERE = Path(__file__).resolve().parent
 class PiiBlockError(RuntimeError):
     pass
 
-def resolve_input(rel: str) -> Path:
-    return (DATASETS_ROOT / rel).resolve()
+def resolve_input(rel: str, root: str = "datasets") -> Path:
+    base = DATA_ROOT if root == "data" else DATASETS_ROOT
+    return (base / rel).resolve()
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -66,7 +67,7 @@ def run(verbose=True):
             pass
 
     for entry in allow["files"]:
-        src = resolve_input(entry["path"])
+        src = resolve_input(entry["path"], entry.get("root", "datasets"))
         if not src.exists():
             missing.append(entry["path"])
             continue
@@ -132,6 +133,8 @@ def run(verbose=True):
                 temporal = "2011"; spatial = "Andhra Pradesh districts"
             if "boundaries" in str(src) or "ap_districts" in src.name or "ap_mandals" in src.name:
                 spatial = "Andhra Pradesh"
+            temporal = entry.get("temporal_coverage", temporal)
+            spatial = entry.get("spatial_coverage", spatial)
             datasets.append({
                 "dataset_id": entry["dataset_id"], "title": src.stem.replace("_", " "), "source_id": infer_source(entry["path"]),
                 "file_path": str(raw_dest), "sha256": sha, "format": fmt, "row_count": row_count,
@@ -160,6 +163,9 @@ def infer_source(path):
     if "rainfall" in p: return "imd"
     if "wasteland" in p: return "ogd_india"
     if "bhuvan" in p: return "nrsc_bhuvan"
+    if "forest_cover" in p: return "fsi"
+    if "icrisat" in p: return "icrisat"
+    if "india_land_indicators" in p: return "worldbank"
     if "act_" in p or "research_paper" in p: return "india_code"
     return "des_ndap" if "lus" in p else "dilrmp_mis"
 

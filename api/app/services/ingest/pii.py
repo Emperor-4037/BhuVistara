@@ -52,6 +52,16 @@ def merge_hits(parts):
             agg[h["type"]]["locations"].update(h.get("locations", []))
     return [{"type": k, "count": v["count"], "locations": sorted(v["locations"])} for k, v in sorted(agg.items())]
 
+def is_decimal_measurement(cell) -> bool:
+    # A wholly decimal measurement cell (coordinate/area/value) is not an identifier;
+    # scanning its fractional digits as if they were a standalone 12-digit string is a category error.
+    text = str(cell).strip()
+    try:
+        float(text)
+    except ValueError:
+        return False
+    return bool(text) and any(ch in text for ch in ".eE")
+
 def scan_csv_bytes(data: bytes):
     try:
         text = data.decode("utf-8-sig", errors="replace")
@@ -62,14 +72,7 @@ def scan_csv_bytes(data: bytes):
     for i, row in enumerate(rows, start=1):
         # Spec scans CSV cells, not synthetic strings formed by concatenating adjacent numeric columns.
         for cell in row:
-            # A wholly decimal measurement cell (coordinate/area/value) is not an identifier;
-            # scanning its fractional digits as if they were a standalone 12-digit string is a category error.
-            try:
-                float(str(cell).strip())
-                numeric_measurement = bool(str(cell).strip()) and any(ch in str(cell) for ch in ".eE")
-            except ValueError:
-                numeric_measurement = False
-            if not numeric_measurement:
+            if not is_decimal_measurement(cell):
                 parts.append(scan_text(cell, row=i))
     return merge_hits(parts)
 
@@ -95,7 +98,8 @@ def scan_file(path):
                 df = xl.parse(sheet, dtype=str, header=None)
                 for idx, row in df.iterrows():
                     for val in row.dropna().astype(str):
-                        parts.append(scan_text(val, row=int(idx)+1))
+                        if not is_decimal_measurement(val):
+                            parts.append(scan_text(val, row=int(idx)+1))
             return merge_hits(parts)
         except Exception:
             return []

@@ -160,5 +160,23 @@
     "licence": "to-verify",
     "access_conditions": "public",
     "notes": "corpus document source"
+  },
+  {
+    "source_id": "fsi",
+    "name": "India State of Forest Report 2019",
+    "publisher": "Forest Survey of India",
+    "homepage_url": "https://fsi.nic.in/",
+    "licence": "to-verify",
+    "access_conditions": "public",
+    "notes": "canopy-based forest cover, not legal forest land"
+  },
+  {
+    "source_id": "icrisat",
+    "name": "ICRISAT District Level Database",
+    "publisher": "ICRISAT",
+    "homepage_url": "http://data.icrisat.org/dld/",
+    "licence": "to-verify",
+    "access_conditions": "public",
+    "notes": "1966 district boundaries; ends 2017"
   }
 ]

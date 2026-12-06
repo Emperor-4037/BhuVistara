@@ -3,7 +3,7 @@ from .indicators import get_indicator,get_values,public_indicator
 from ..config import STATE_GEO_ID,FOCUS_DISTRICTS
 
 MUST={'lus_trend','ror_map_linkage','svamitva_stages','field_audit'}
-ALL=MUST|{'rainfall_context','state_comparison'}
+ALL=MUST|{'rainfall_context','state_comparison','survey_progress','india_land_context','ap_crop_context'}
 
 def guard(panel_id,indicators):
     if len(indicators)<1: raise HTTPException(422,'panel has no indicators')
@@ -58,6 +58,22 @@ def build_panel(panel_id,geo_id=None):
         ids=['rainfall_normal_annual_mm']; vals=valmap(ids[0],geo_id); vals=[v for v in vals if v['geo_id']==geo_id]
         figure={'data':[{'type':'bar','x':['annual normal'], 'y':[vals[-1]['value'] if vals else None]}],'layout':{'title':'Rainfall normal context','yaxis':{'title':'mm'}}}
         inds=[public_indicator(get_indicator(ids[0]))]; notes=['Rainfall is confounder context only; not a causal control.']
+    elif panel_id=='survey_progress':
+        ids=['dilrmp_survey_drone_completed_pct','dilrmp_survey_final_promulgation_pct','dilrmp_survey_not_started_pct','dilrmp_mrr_completed_pct','dilrmp_ror_female_owner_share_pct']
+        labels=[get_indicator(x)['name'] for x in ids]; ap=[]; india=[]
+        for x in ids:
+            apv=[v['value'] for v in valmap(x,STATE_GEO_ID) if v['geo_id']==STATE_GEO_ID]; inv=[v['value'] for v in valmap(x,'IN') if v['geo_id']=='IN']
+            ap.append(apv[-1] if apv else None); india.append(inv[-1] if inv else None)
+        figure={'data':[{'type':'bar','name':'AP','x':labels,'y':ap},{'type':'bar','name':'India','x':labels,'y':india}],'layout':{'title':'Survey, record-room and ownership indicators: AP vs India','yaxis':{'title':'%'}}}
+        inds=[public_indicator(get_indicator(x)) for x in ids]; notes=['Denominators differ by bar (villages, tehsils, land owners); read each against its own definition.','Female share covers only districts reporting gender data, not all land owners.','Modern Record Rooms are shown against all tehsils; the DILRMP summary table uses sanctioned rooms.']
+    elif panel_id=='india_land_context':
+        ids=['wb_forest_area_pct','wb_agricultural_land_pct','wb_arable_land_pct']
+        figure=line_figure(ids,'IN','India land-area shares, World Bank'); figure['layout']['yaxis']['title']='% of land area'
+        inds=[public_indicator(get_indicator(x)) for x in ids]; notes=['National series only; World Bank/FAO definitions differ from DES land use and ISFR forest cover.']
+    elif panel_id=='ap_crop_context':
+        ids=['icrisat_ap_rice_area_1000ha','icrisat_ap_groundnut_area_1000ha','icrisat_ap_cotton_area_1000ha']
+        figure=line_figure(ids,STATE_GEO_ID,'Andhra Pradesh crop area, ICRISAT'); figure['layout']['yaxis']['title']='1000 ha'
+        inds=[public_indicator(get_indicator(x)) for x in ids]; notes=['State sum over 11 districts at 1966 boundaries (excludes Telangana); series ends in 2017.','Crop area is context for land-use change, not a measure of land governance.']
     else:
         ids=['lus_non_agri_share','lus_net_sown_share']
         labels=[get_indicator(x)['name'] for x in ids]; ap=[]; india=[]

@@ -16,6 +16,12 @@ All prototype runtime artefacts are file-backed under `data/processed/`; the SQL
 - `c3/indicator.csv`: indicator registry. Required display metadata are `indicator_id`, `name`, `definition`, `unit`, `category`, `source_id`, plus numerator/denominator, frequency, caveat, `not_comparable_with`, gaps, mappability and latest as-of.
 - `c3/indicator_value.parquet`: long values (`indicator_id`, `geo_id`, `period_label`, period bounds, `as_of_date`, `as_of_basis`, nullable `value`, `value_status`, note, vintage). NULL means not reported and is not zero-filled.
 - `c3/lus_clean.parquet`: cleaned LUS input rows, year >= 2014, with geo IDs and vintage labels. 2022–23 rows are table-only (`AP-T-*`) and are not rolled up to 2011 parents.
+- `data/cleaned Datasets/`: team-cleaned inputs read by `pipelines/c3_etl/etl.py` and catalogued in C1 (`ds_cleaned_*`):
+  - `cleaned_survey.csv`, `cleaned_ror.csv`, `dilrmp_mrr_cleaned.csv`: AP and India DILRMP survey, Modern Record Room and female land-owner share indicators (India = sum over listed States/UTs). `cleaned_ror` `ror_linked_*` columns are not used (they contradict the DILRMP map-linkage figures); Aadhaar columns are never emitted.
+  - `forest_cover_isfr2019_state_cleaned.xlsx`: `forest_cover_isfr2019_pct`, canopy-based, not comparable with DES forest land use.
+  - `india_land_indicators_processed.xlsx`: `wb_*` national World Bank series, 2001-2024.
+  - `ap_icrisat_dld_processed.xlsx`: `icrisat_ap_*` crop area and yield, state sums over 11 districts at 1966 boundaries, 1966-2017, never mapped to the 13 districts.
+  - Present but not used: `cleaned_modernization.csv` (identical to the DILRMP RoR summary already used), `cleaned_sro.csv`, the DILRMP aadhaar/ercms/maps files, bhuvan, OGD catalogue and `sih26019_state_master_integrated.csv`.
 - `c3/cleaning_log.md`: deterministic cleaning decisions and unfound values (none in the current run).
 
 ## C4 geography and land cover

@@ -3,7 +3,7 @@ from io import BytesIO
 
 from fastapi.testclient import TestClient
 from api.app.main import app
-from api.app.services.ingest.pii import scan_text, scan_csv_bytes, verhoeff_valid
+from api.app.services.ingest.pii import scan_text, scan_csv_bytes, scan_file, blocking_hits, verhoeff_valid
 from api.app.routers import repository as repository_router
 
 def valid_aadhaar():
@@ -28,6 +28,15 @@ def test_csv_numeric_measurements_are_not_identifiers():
     # Regression: fractional digits of decimal areas/coordinates must not be treated as standalone identifiers.
     data = b"district,value\nKrishna,62147.855615203145\n"
     assert scan_csv_bytes(data) == []
+
+def test_xlsx_numeric_measurements_are_not_identifiers_but_real_ids_still_block(tmp_path):
+    import pandas as pd
+    ok = tmp_path / "ok.xlsx"
+    pd.DataFrame({"forest_area_pct": [24.436043441556], "year": [2023]}).to_excel(ok, index=False)
+    assert blocking_hits(scan_file(ok)) == []
+    bad = tmp_path / "bad.xlsx"
+    pd.DataFrame({"note": [f"id {valid_aadhaar()}"]}).to_excel(bad, index=False)
+    assert [h["type"] for h in blocking_hits(scan_file(bad))] == ["aadhaar"]
 
 def test_e7_accept_and_reject(tmp_path, monkeypatch):
     monkeypatch.setattr(repository_router, "STORAGE_ROOT", tmp_path / "storage")

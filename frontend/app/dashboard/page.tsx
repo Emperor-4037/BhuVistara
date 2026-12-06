@@ -10,7 +10,7 @@ import { PanelCard } from "@/components/PanelCard";
 import { ErrorNote, Loading, SourceFooter } from "@/components/shared";
 import { useRole } from "@/lib/role";
 
-const PANEL_IDS = ["lus_trend", "ror_map_linkage", "svamitva_stages", "field_audit", "rainfall_context", "state_comparison"] as const;
+const PANEL_IDS = ["lus_trend", "ror_map_linkage", "svamitva_stages", "field_audit", "rainfall_context", "state_comparison", "survey_progress", "india_land_context", "ap_crop_context"] as const;
 
 const CSV_COLUMNS = [
   "indicator_id",

@@ -7,6 +7,8 @@ import { PlotlyFigure } from "@/components/PlotlyFigure";
 const BADGE: Record<string, { text: string; className: string }> = {
   field_audit: { text: "Audit observations: not statistical estimates", className: "border-amber-800 bg-amber-100 text-amber-950" },
   rainfall_context: { text: "Confounder context: not a causal control", className: "border-sky-800 bg-sky-100 text-sky-950" },
+  india_land_context: { text: "National context: not comparable with DES land use", className: "border-sky-800 bg-sky-100 text-sky-950" },
+  ap_crop_context: { text: "Context only: 1966 district boundaries, ends 2017", className: "border-sky-800 bg-sky-100 text-sky-950" },
   lus_trend: { text: "Administrative land use (DES), not satellite land cover", className: "border-green-900 bg-green-100 text-green-950" },
 };
 
