@@ -1,0 +1,37 @@
+sno,state_ut_raw,state_code,state_ut_clean,entity_type,region_zone,total_districts,total_tehsils,revenue_courts_total,revenue_courts_computerized,revenue_courts_computerized_pct_reported,ercms_available,ercms_available_bin,online_affidavits,online_affidavits_bin,online_cause_list,online_cause_list_bin,online_notices,online_notices_bin,online_counter_affidavits,online_counter_affidavits_bin,online_proceedings_typing,online_proceedings_typing_bin,online_orders_upload,online_orders_upload_bin,online_lr_case_filing_rcms,online_lr_case_filing_rcms_bin,online_lr_check_rcms,online_lr_check_rcms_bin,proceedings_paperless,proceedings_paperless_bin,civil_ecourts_lr_check,civil_ecourts_lr_check_bin,ecourts_lr_case_filing,ecourts_lr_case_filing_bin,source_url,snapshot_timestamp,qa_flags
+1,ANDAMAN & NICOBAR ISLANDS,AN,Andaman & Nicobar Islands,UT,Islands,3,9,0,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_REVENUE_COURTS_REPORTED
+2,ANDHRA PRADESH,AP,Andhra Pradesh,State,South,28,688,681,681,100.0,YES,1,YES,1,NO,0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+3,ARUNACHAL PRADESH,AR,Arunachal Pradesh,State,North-East,27,225,26,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+4,ASSAM,AS,Assam,State,North-East,35,174,209,155,74.16,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+5,BIHAR,BR,Bihar,State,East,38,534,1841,1841,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+6,CHANDIGARH,CG_UT,Chandigarh,UT,North,1,1,7,7,100.0,YES,1,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+7,CHHATTISGARH,CH_ST,Chhattisgarh,State,Central,33,252,924,924,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+8,DADRA AND NAGAR HAVELI AND DAMAN AND DIU,DNDD,Dadra & Nagar Haveli and Daman & Diu,UT,West,3,4,6,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+9,DELHI,DL,Delhi,UT,North,14,26,20,10,50.0,YES,1,YES,1,YES,1,YES,1,NO,0,YES,1,YES,1,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+10,GOA,GA,Goa,State,West,3,12,105,105,100.0,YES,1,YES,1,YES,1,NO,0,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+11,GUJARAT,GJ,Gujarat,State,West,34,308,707,707,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+12,HARYANA,HR,Haryana,State,North,22,142,431,431,100.0,YES,1,NO,0,YES,1,NO,0,NO,0,YES,1,YES,1,YES,1,NO,0,NO,0,NO,0,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+13,HIMACHAL PRADESH,HP,Himachal Pradesh,State,North,12,194,486,486,100.0,YES,1,NO,0,YES,1,YES,1,NO,0,NO,0,NO,0,NO,0,NO,0,YES,1,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,PAPERLESS_YES_WITH_ORDER_UPLOAD_NO
+14,JAMMU & KASHMIR,JK,Jammu & Kashmir,UT,North,20,207,882,882,100.0,YES,1,NO,0,YES,1,NO,0,NO,0,YES,1,YES,1,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+15,JHARKHAND,JH,Jharkhand,State,East,24,268,413,413,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,YES,1,YES,1,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+16,KARNATAKA,KA,Karnataka,State,South,31,240,641,641,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,YES,1,YES,1,YES,1,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+17,KERALA,KL,Kerala,State,South,14,78,27,5,18.52,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,YES,1,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,COMPUTERISED_COURTS_GT_0_BUT_ERCMS_AVAILABLE_NO
+18,LADAKH,LA,Ladakh,UT,North,2,15,60,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+19,LAKSHADWEEP,LD,Lakshadweep,UT,Islands,1,10,17,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+20,MADHYA PRADESH,MP,Madhya Pradesh,State,Central,55,449,1782,1642,92.14,YES,1,YES,1,YES,1,YES,1,NO,0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+21,MAHARASHTRA,MH,Maharashtra,State,West,36,359,681,681,100.0,YES,1,NO,0,NO,0,NO,0,NO,0,NO,0,YES,1,NO,0,YES,1,NO,0,YES,1,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+22,MANIPUR,MN,Manipur,State,North-East,16,36,58,58,100.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,COMPUTERISED_COURTS_GT_0_BUT_ERCMS_AVAILABLE_NO
+23,MEGHALAYA,ML,Meghalaya,State,North-East,12,55,2,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+24,MIZORAM,MZ,Mizoram,State,North-East,11,23,20,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+25,NAGALAND,NL,Nagaland,State,North-East,16,73,0,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_REVENUE_COURTS_REPORTED
+26,ODISHA,OD,Odisha,State,East,30,317,317,317,100.0,YES,1,NO,0,YES,1,NO,0,NO,0,YES,1,YES,1,NO,0,YES,1,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+27,PUDUCHERRY,PY,Puducherry,UT,South,2,8,20,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+28,PUNJAB,PB,Punjab,State,North,23,104,431,431,100.0,YES,1,NO,0,YES,1,NO,0,NO,0,YES,1,YES,1,YES,1,YES,1,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+29,RAJASTHAN,RJ,Rajasthan,State,North,41,425,1654,1113,67.29,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+30,SIKKIM,SK,Sikkim,State,North-East,6,78,0,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_REVENUE_COURTS_REPORTED
+31,TAMIL NADU,TN,Tamil Nadu,State,South,38,317,447,447,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,YES,1,YES,1,YES,1,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+32,TELANGANA,TS,Telangana,State,South,33,620,3,0,0.0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,LOW_COURT_COUNT_VS_TEHSILS_OUTLIER
+33,TRIPURA,TR,Tripura,State,North-East,8,48,141,141,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+34,UTTARAKHAND,UK,Uttarakhand,State,North,13,129,9,9,100.0,YES,1,NO,0,YES,1,NO,0,NO,0,NO,0,YES,1,NO,0,YES,1,NO,0,NO,0,NO,0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,LOW_COURT_COUNT_VS_TEHSILS_OUTLIER
+35,UTTAR PRADESH,UP,Uttar Pradesh,State,North,75,350,2923,2923,100.0,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,YES,1,NO,0,YES,1,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+36,WEST BENGAL,WB,West Bengal,State,East,23,349,441,441,100.0,YES,1,YES,1,YES,1,YES,1,NO,0,YES,1,NO,0,YES,1,YES,1,YES,1,YES,1,YES,1,http://dilrmp.gov.in,01/Dec/2026  11:59:57,PAPERLESS_YES_WITH_ORDER_UPLOAD_NO

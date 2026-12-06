@@ -1,0 +1,37 @@
+sno,state_ut_raw,state_code,state_ut_clean,entity_type,region_zone,total_districts,total_tehsils,villages_total,villages_atleast1_ror_aadhaar,villages_atleast1_ror_aadhaar_pct_reported,villages_100pct_ror_aadhaar,villages_100pct_ror_aadhaar_pct_reported,ror_total,ror_aadhaar_linked,ror_aadhaar_linked_pct_reported,ror_mobile_linked,ror_mobile_linked_pct_reported,ror_address_linked,ror_address_linked_pct_reported,land_owners_total,land_owners_aadhaar_linked,land_owners_aadhaar_linked_pct_reported,land_owners_mobile_linked,land_owners_mobile_linked_pct_reported,land_owners_address_linked,land_owners_address_linked_pct_reported,source_url,snapshot_timestamp,qa_flags
+1,ANDAMAN & NICOBAR ISLANDS,AN,Andaman & Nicobar Islands,UT,Islands,3,9,205,0,0.0,0,0.0,89747,0,0.0,0,0.0,0,0.0,128169,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+2,ANDHRA PRADESH,AP,Andhra Pradesh,State,South,28,688,17605,16010,90.94,16010,90.94,32617293,24725764,75.81,17310806,53.07,0,0.0,11269853,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+3,ARUNACHAL PRADESH,AR,Arunachal Pradesh,State,North-East,27,225,6042,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED
+4,ASSAM,AS,Assam,State,North-East,35,174,23507,14856,63.2,0,0.0,4932113,602753,12.22,570076,11.56,0,0.0,39799579,939826,2.36,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+5,BIHAR,BR,Bihar,State,East,38,534,45864,45205,98.56,8286,18.07,43468047,25391233,58.41,25391233,58.41,0,0.0,43468047,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,LAND_OWNERS_EQUALS_ROR_POSSIBLE_1TO1_PROXY
+6,CHANDIGARH,CG_UT,Chandigarh,UT,North,1,1,25,0,0.0,0,0.0,25,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED; ROR_EQUALS_VILLAGES_GRANULARITY_ARTIFACT
+7,CHHATTISGARH,CH_ST,Chhattisgarh,State,Central,33,252,20309,20233,99.63,4975,24.5,25275131,13268393,52.5,14229991,56.3,0,0.0,13323795,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,MOBILE_LINKAGE_GT_AADHAAR_VALID_PATTERN
+8,DADRA AND NAGAR HAVELI AND DAMAN AND DIU,DNDD,Dadra & Nagar Haveli and Daman & Diu,UT,West,3,4,97,0,0.0,0,0.0,148056,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED
+9,DELHI,DL,Delhi,UT,North,14,26,216,0,0.0,0,0.0,12828,0,0.0,0,0.0,0,0.0,42599,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+10,GOA,GA,Goa,State,West,3,12,426,0,0.0,0,0.0,808365,0,0.0,0,0.0,0,0.0,1914256,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+11,GUJARAT,GJ,Gujarat,State,West,34,308,18512,18038,97.44,0,0.0,12250265,4637118,37.85,4637118,37.85,0,0.0,30218349,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+12,HARYANA,HR,Haryana,State,North,22,142,7103,0,0.0,0,0.0,3614314,0,0.0,0,0.0,0,0.0,26810460,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+13,HIMACHAL PRADESH,HP,Himachal Pradesh,State,North,12,194,21451,0,0.0,0,0.0,2068049,1486111,71.86,513863,24.85,0,0.0,6416965,1903969,29.67,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+14,JAMMU & KASHMIR,JK,Jammu & Kashmir,UT,North,20,207,6850,0,0.0,0,0.0,6850,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED; ROR_EQUALS_VILLAGES_GRANULARITY_ARTIFACT
+15,JHARKHAND,JH,Jharkhand,State,East,24,268,32871,0,0.0,0,0.0,2784084,0,0.0,0,0.0,0,0.0,7681451,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+16,KARNATAKA,KA,Karnataka,State,South,31,240,30123,29651,98.43,71,0.24,20189650,13785295,68.28,12674699,62.78,0,0.0,43471489,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+17,KERALA,KL,Kerala,State,South,14,78,1666,1479,88.78,0,0.0,28197354,42321,0.15,412713,1.46,0,0.0,32327199,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,MOBILE_LINKAGE_GT_AADHAAR_VALID_PATTERN
+18,LADAKH,LA,Ladakh,UT,North,2,15,249,0,0.0,0,0.0,249,0,0.0,0,0.0,0,0.0,56653,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ROR_EQUALS_VILLAGES_GRANULARITY_ARTIFACT
+19,LAKSHADWEEP,LD,Lakshadweep,UT,Islands,1,10,10,0,0.0,0,0.0,72425,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED
+20,MADHYA PRADESH,MP,Madhya Pradesh,State,Central,55,449,56851,47554,83.65,843,1.48,53296578,14101119,26.46,7367050,13.82,0,0.0,24893173,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+21,MAHARASHTRA,MH,Maharashtra,State,West,36,359,44535,0,0.0,0,0.0,26274755,10109965,38.48,8988325,34.21,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED
+22,MANIPUR,MN,Manipur,State,North-East,16,36,605,0,0.0,0,0.0,642157,0,0.0,0,0.0,0,0.0,828443,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+23,MEGHALAYA,ML,Meghalaya,State,North-East,12,55,6979,0,0.0,0,0.0,492138,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED
+24,MIZORAM,MZ,Mizoram,State,North-East,11,23,898,0,0.0,0,0.0,331160,0,0.0,101123,30.54,0,0.0,331160,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,LAND_OWNERS_EQUALS_ROR_POSSIBLE_1TO1_PROXY; MOBILE_LINKAGE_GT_AADHAAR_VALID_PATTERN
+25,NAGALAND,NL,Nagaland,State,North-East,16,73,937,0,0.0,0,0.0,115451,0,0.0,0,0.0,0,0.0,106524,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+26,ODISHA,OD,Odisha,State,East,30,317,51821,0,0.0,0,0.0,20209822,0,0.0,0,0.0,0,0.0,45363718,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+27,PUDUCHERRY,PY,Puducherry,UT,South,2,8,129,0,0.0,0,0.0,272380,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED
+28,PUNJAB,PB,Punjab,State,North,23,104,13013,0,0.0,0,0.0,554635,0,0.0,0,0.0,0,0.0,7794597,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+29,RAJASTHAN,RJ,Rajasthan,State,North,41,425,50092,0,0.0,0,0.0,13307766,0,0.0,0,0.0,0,0.0,29468432,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+30,SIKKIM,SK,Sikkim,State,North-East,6,78,418,3,0.72,3,0.72,190500,1163,0.61,1163,0.61,0,0.0,190500,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,LAND_OWNERS_EQUALS_ROR_POSSIBLE_1TO1_PROXY
+31,TAMIL NADU,TN,Tamil Nadu,State,South,38,317,16810,0,0.0,0,0.0,37641523,0,0.0,0,0.0,0,0.0,71409708,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+32,TELANGANA,TS,Telangana,State,South,33,620,10890,666,6.12,10805,99.22,10274968,9018651,87.77,8477890,82.51,0,0.0,10120535,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,VILLAGES_100PCT_EXCEEDS_ATLEAST1_VILLAGES
+33,TRIPURA,TR,Tripura,State,North-East,8,48,897,0,0.0,0,0.0,1356940,0,0.0,0,0.0,0,0.0,2037564,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+34,UTTARAKHAND,UK,Uttarakhand,State,North,13,129,16691,0,0.0,0,0.0,1525474,0,0.0,0,0.0,0,0.0,1044104,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,OK
+35,UTTAR PRADESH,UP,Uttar Pradesh,State,North,75,350,108906,0,0.0,0,0.0,110336,0,0.0,0,0.0,0,0.0,0,0,0.0,0,0.0,0,0.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,ZERO_LAND_OWNERS_NOT_INGESTED
+36,WEST BENGAL,WB,West Bengal,State,East,23,349,42310,42267,99.9,0,0.0,60283609,3248098,5.39,26965125,44.73,49769682,82.56,60283609,0,0.0,26965125,44.73,60283609,100.0,http://dilrmp.gov.in,01/Dec/2026  11:59:57,LAND_OWNERS_EQUALS_ROR_POSSIBLE_1TO1_PROXY; MOBILE_LINKAGE_GT_AADHAAR_VALID_PATTERN
