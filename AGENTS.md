@@ -78,3 +78,7 @@ Compose services: `db` (PostGIS, unused by this file-backed prototype), `qdrant`
 ## Windows import ordering
 
 Do not reorder imports casually. `torch` must precede `qdrant_client` in `api/app/services/rag/service.py`; eager pandas/pyarrow imports in FastAPI import chains previously caused native crashes on this machine.
+
+## Commits
+
+Do not add `Generated with [Devin]` lines or `Co-Authored-By: Devin ...` trailers to commit messages. Commits carry only the human author's identity.
