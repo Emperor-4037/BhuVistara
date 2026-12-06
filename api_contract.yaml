@@ -894,7 +894,7 @@ components:
         year: { type: integer }
         effective_from: { type: string, format: date, nullable: true }
         legal_status: { type: string, enum: [in_force, amended, repealed, non_statutory, unknown] }
-        status_checked_on: { type: string, format: date }
+        status_checked_on: { type: string, format: date, nullable: true, description: "null until legal status has been checked on India Code; never guessed" }
         pages: { type: integer }
         ocr_pages: { type: array, items: { type: integer } }
         language: { type: string }
@@ -961,7 +961,7 @@ components:
         page_start: { type: integer }
         page_end: { type: integer }
         legal_status: { type: string }
-        status_checked_on: { type: string, format: date }
+        status_checked_on: { type: string, format: date, nullable: true, description: "null until legal status has been checked on India Code; never guessed" }
         is_ocr: { type: boolean }
         quote: { type: string, description: "exact substring of the stored chunk" }
         source_url: { type: string }

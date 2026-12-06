@@ -1,0 +1,32 @@
+[
+  {
+    "layer": "AP_LULC50K_0506",
+    "status": 200,
+    "content_type": "image/png",
+    "png": true
+  },
+  {
+    "layer": "AP_LULC50K_1112",
+    "status": 200,
+    "content_type": "image/png",
+    "png": true
+  },
+  {
+    "layer": "AP_LULC50K_1516",
+    "status": 200,
+    "content_type": "image/png",
+    "png": true
+  },
+  {
+    "layer": "AP_WL50K_0809",
+    "status": 200,
+    "content_type": "image/png",
+    "png": true
+  },
+  {
+    "layer": "AP_WL50K_1516",
+    "status": 200,
+    "content_type": "image/png",
+    "png": true
+  }
+]

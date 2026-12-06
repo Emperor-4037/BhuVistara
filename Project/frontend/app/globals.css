@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #14532d;
+  --accent-soft: #dcfce7;
+  --audit: #92400e;
+  --audit-soft: #fef3c7;
+  --caution: #7c2d12;
+  --caution-soft: #ffedd5;
+}
+
+html,
+body {
+  background: #f8fafc;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.leaflet-container {
+  background: #e2e8f0;
+  font: inherit;
+}

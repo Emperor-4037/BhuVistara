@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+playwright-report/
+test-results/
+blob-report/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm_install.log

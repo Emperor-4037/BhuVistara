@@ -1,0 +1,129 @@
+alias,canonical_name,geo_id,parent_geo_id,vintage_epoch,source_datasets
+Srikakulam,Srikakulam,AP-D-542,AP-D-542,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Vizianagaram,Vizianagaram,AP-D-543,AP-D-543,2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Visakhapatnam,Visakhapatnam,AP-D-544,AP-D-544,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+East Godavari,East Godavari,AP-D-545,AP-D-545,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+West Godavari,West Godavari,AP-D-546,AP-D-546,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Krishna,Krishna,AP-D-547,AP-D-547,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Guntur,Guntur,AP-D-548,AP-D-548,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Prakasam,Prakasam,AP-D-549,AP-D-549,2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Sri Potti Sriramulu Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Chittoor,Chittoor,AP-D-554,AP-D-554,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Y.S.R. Kadapa,Y.S.R.,AP-D-551,AP-D-551,2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Y.S.R.,Y.S.R.,AP-D-551,AP-D-551,2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Ananthapuramu,Anantapur,AP-D-553,AP-D-553,2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Anantapur,Anantapur,AP-D-553,AP-D-553,2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Kurnool,Kurnool,AP-D-552,AP-D-552,1966/2011/2014/2022/2026,"ap_districts_13_2011, ap_mandals_2011, Census 2011, LGD_2026"
+Y.S.R. Kadapa,Y.S.R.,AP-D-551,AP-D-551,2011,01_Checklist/Districts_2011.parquet
+Y.S.R.,Y.S.R.,AP-D-551,AP-D-551,2011,01_Checklist/Districts_2011.parquet
+Y.s.r.,Y.S.R.,AP-D-551,AP-D-551,2011,01_Checklist/Districts_2011.parquet
+Y.S.R. Kadapa,Y.S.R.,AP-D-551,AP-D-551,2005-2011,sih26019 & ap_districts_2011.parquet; ap_wasteland_area_districts.csv
+Y.S.R.,Y.S.R.,AP-D-551,AP-D-551,2005-2011,sih26019 & ap_districts_2011.parquet; ap_wasteland_area_districts.csv
+Cuddapah,Y.S.R.,AP-D-551,AP-D-551,2005-2011,sih26019 & ap_districts_2011.parquet; ap_wasteland_area_districts.csv
+Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,2005-2011,sih26019 & ap_districts_2011.parquet; ap_wasteland_area_districts.csv
+Sri Potti Sriramulu Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,2005-2011,sih26019 & ap_districts_2011.parquet; ap_wasteland_area_districts.csv
+Y.S.R. Kadapa,Y.S.R.,AP-D-551,AP-D-551,1997-2023,ap_nine_fold_lus_clean.csv; ap_crop_production_clean.csv
+Kadapa,Y.S.R.,AP-D-551,AP-D-551,1997-2023,ap_nine_fold_lus_clean.csv; ap_crop_production_clean.csv
+Y.S.R.,Y.S.R.,AP-D-551,AP-D-551,1997-2023,ap_nine_fold_lus_clean.csv; ap_crop_production_clean.csv
+Spsr Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,1997-2023,ap_nine_fold_lus_clean.csv; ap_crop_production_clean.csv
+Sri Potti Sriramulu Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,1997-2023,ap_nine_fold_lus_clean.csv; ap_crop_production_clean.csv
+Visakhapatnam,Visakhapatnam,AP-D-544,AP-D-544,1997-2023,ap_nine_fold_lus_clean.csv; ap_crop_production_clean.csv; ap_wasteland_area_districts.csv; crop_production.csv
+Visakhapatanam / VISAKHAPATANAM,Visakhapatnam,AP-D-544,AP-D-544,1997-2023,ap_nine_fold_lus_clean.csv; ap_crop_production_clean.csv; ap_wasteland_area_districts.csv; crop_production.csv
+Dr. B.R. Ambedkar Konaseema,East Godavari,AP-D-545,AP-D-545,2022-2023,ap_nine_fold_lus_clean.csv
+East Godavari,East Godavari,AP-D-545,AP-D-545,2022-2023,ap_nine_fold_lus_clean.csv
+Konaseema,East Godavari,AP-D-545,AP-D-545,2022-2023,ap_nine_fold_lus_clean.csv
+Ntr,Krishna,AP-D-547,AP-D-547,2022-2023,ap_nine_fold_lus_clean.csv
+Krishna,Krishna,AP-D-547,AP-D-547,2022-2023,ap_nine_fold_lus_clean.csv
+NTR,Krishna,AP-D-547,AP-D-547,2022-2023,ap_nine_fold_lus_clean.csv
+Y.S.R. Kadapa,Y.S.R.,AP-D-551,AP-D-551,2011,ap_rainfall_normals.csv; district_wise_rainfall_normal.csv
+Y.S.R.,Y.S.R.,AP-D-551,AP-D-551,2011,ap_rainfall_normals.csv; district_wise_rainfall_normal.csv
+KUDDAPAH,Y.S.R.,AP-D-551,AP-D-551,2011,ap_rainfall_normals.csv; district_wise_rainfall_normal.csv
+NELLORE,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,2011,ap_rainfall_normals.csv; district_wise_rainfall_normal.csv
+Sri Potti Sriramulu Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,2011,ap_rainfall_normals.csv; district_wise_rainfall_normal.csv
+Ananthapur,Anantapur,AP-D-553,AP-D-553,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+Anantapur,Anantapur,AP-D-553,AP-D-553,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+Ananthapuramu,Anantapur,AP-D-553,AP-D-553,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+Y.S.R. Kadapa,Y.S.R.,AP-D-551,AP-D-551,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+Y.S.R.,Y.S.R.,AP-D-551,AP-D-551,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+Kadapa YSR,Y.S.R.,AP-D-551,AP-D-551,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+S.P.S. Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+Sri Potti Sriramulu Nellore,Sri Potti Sriramulu Nellore,AP-D-550,AP-D-550,1966,ap_icrisat_dld_clean.csv; dld_yield_complete.csv; DLD_shp.zip
+Y.S.R.|SPSR Nellore|Visakhapatnam,Y.S.R.|SPSR Nellore|Visakhapatnam,,,1997-2014,crop_production.csv
+Y.S.R. Kadapa|SPSR Nellore|Visakhapatnam,Y.S.R.|SPSR Nellore|Visakhapatnam,,,1997-2014,crop_production.csv
+KADAPA|SPSR NELLORE|VISAKHAPATANAM,Y.S.R.|SPSR Nellore|Visakhapatnam,,,1997-2014,crop_production.csv
+Ananthapuramu|SPSR Nellore|Sri Sathya Sai,Anantapur|SPSR Nellore|Anantapur,,,2022,Census_Villages.parquet
+Anantpur|Sri Potti Sriramulu Nell*|Sri Sathya sai,Anantapur|SPSR Nellore|Anantapur,,,2022,Census_Villages.parquet
+Anantapur|SPSR Nellore|Anantapur,Anantapur|SPSR Nellore|Anantapur,,,2022,Census_Villages.parquet
+Y.S.R.|Sri Potti Sriramulu Nellore,Y.S.R.|Sri Potti Sriramulu Nellore,,,1951-2021,District_name_changes_1951_to_2021.csv
+Cudappah|Sri Potti Sriramulu,Y.S.R.|Sri Potti Sriramulu Nellore,,,1951-2021,District_name_changes_1951_to_2021.csv
+Y.S.R. Kadapa|Sri Potti Sriramulu Nellore,Y.S.R.|Sri Potti Sriramulu Nellore,,,1951-2021,District_name_changes_1951_to_2021.csv
+Srikakulam,Srikakulam,AP-D-542,AP-D-542,1951-2024,District_splits_and_carveouts_1951_to_2024.csv
+Srikakulum,Srikakulam,AP-D-542,AP-D-542,1951-2024,District_splits_and_carveouts_1951_to_2024.csv
+<STATE_TOTAL_EXCLUDE>,<STATE_TOTAL_EXCLUDE>,,,2005-2009,ap_wasteland_area_districts.csv
+Total,<STATE_TOTAL_EXCLUDE>,,,2005-2009,ap_wasteland_area_districts.csv
+Alluri Sitharama Raju,East Godavari / Visakhapatnam,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+East Godavari / Visakhapatnam,East Godavari / Visakhapatnam,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Anakapalli,Visakhapatnam,AP-D-544,AP-D-544,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Visakhapatnam,Visakhapatnam,AP-D-544,AP-D-544,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Chittoor / Y.S.R.,Chittoor / Y.S.R.,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Annamayya,Chittoor / Y.S.R.,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Bapatla,Guntur / Prakasam,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Guntur / Prakasam,Guntur / Prakasam,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+East Godavari,East Godavari,AP-D-545,AP-D-545,2022/2026,LGD_2026
+Dr. B.R. Ambedkar Konaseema,East Godavari,AP-D-545,AP-D-545,2022/2026,LGD_2026
+Dr. B. R. Ambedkar Konaseema,East Godavari,AP-D-545,AP-D-545,2024,District_Timeseries_1951-2024.csv
+East Godavari,East Godavari,AP-D-545,AP-D-545,2024,District_Timeseries_1951-2024.csv
+Dr. B.R. Ambedkar Konaseema,East Godavari,AP-D-545,AP-D-545,2024,District_Timeseries_1951-2024.csv
+Eluru,West Godavari / Krishna,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+West Godavari / Krishna,West Godavari / Krishna,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+East Godavari,East Godavari,AP-D-545,AP-D-545,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Kakinada,East Godavari,AP-D-545,AP-D-545,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Kurnool,Kurnool,AP-D-552,AP-D-552,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Nandyal,Kurnool,AP-D-552,AP-D-552,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Ntr,Krishna,AP-D-547,AP-D-547,2022/2024,Census_Villages; Timeseries
+Krishna,Krishna,AP-D-547,AP-D-547,2022/2024,Census_Villages; Timeseries
+NTR,Krishna,AP-D-547,AP-D-547,2022/2024,Census_Villages; Timeseries
+Guntur,Guntur,AP-D-548,AP-D-548,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Palnadu,Guntur,AP-D-548,AP-D-548,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Parvathipuram Manyam,Vizianagaram / Srikakulam,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Vizianagaram / Srikakulam,Vizianagaram / Srikakulam,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Sri Sathya Sai,Anantapur,AP-D-553,AP-D-553,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Timeseries
+Anantapur,Anantapur,AP-D-553,AP-D-553,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Timeseries
+Tirupati,Chittoor / Sri Potti Sriramulu Nellore,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Chittoor / Sri Potti Sriramulu Nellore,Chittoor / Sri Potti Sriramulu Nellore,,,2022/2026,ap_nine_fold_lus_clean; LGD_2026; Census_Villages; Timeseries
+Prakasam,Prakasam,AP-D-549,AP-D-549,2026,LGD_2026 (lgd_districts/subdistricts)
+Prakasam (2022 parent),Prakasam,AP-D-549,AP-D-549,2026,LGD_2026 (lgd_districts/subdistricts)
+Markapuram,Prakasam,AP-D-549,AP-D-549,2026,LGD_2026 (lgd_districts/subdistricts)
+East Godavari / West Godavari,East Godavari / West Godavari,,,2026,LGD_2026 (lgd_districts/subdistricts)
+Alluri Sitharama Raju / Eluru (2022 parents),East Godavari / West Godavari,,,2026,LGD_2026 (lgd_districts/subdistricts)
+Polavaram,East Godavari / West Godavari,,,2026,LGD_2026 (lgd_districts/subdistricts)
+Adilabad,Adilabad,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Hyderabad,Hyderabad,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Karimnagar,Karimnagar,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Khammam,Khammam,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Mahbubnagar,Mahbubnagar,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Mahabubnagar,Mahbubnagar,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Medak,Medak,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Nalgonda,Nalgonda,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Nizamabad,Nizamabad,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Rangareddy,Rangareddy,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Warangal,Warangal,,,2011/2014,"ap_districts_2011.parquet, ap_census_2011_districts.csv, ap_rainfall_normals.csv"
+Rangareddy,Rangareddy,,,2011,ap_districts_2011.parquet; crop_production.csv
+Rangareddi / RANGAREDDI,Rangareddy,,,2011,ap_districts_2011.parquet; crop_production.csv
+Komaram Bheem Asifabad,Adilabad / 13 AP parents,,,1998-2023,india_nine_fold_lus_1998_2023.csv (TG leak 1998-2013)
+Komaram bheem\nasifabad + 13 AP dists,Adilabad / 13 AP parents,,,1998-2023,india_nine_fold_lus_1998_2023.csv (TG leak 1998-2013)
+Adilabad / 13 AP parents,Adilabad / 13 AP parents,,,1998-2023,india_nine_fold_lus_1998_2023.csv (TG leak 1998-2013)
+Khammam,Khammam,,,2022,Census_Villages.parquet
+Bhadradri Kothagudem (TG),Khammam,,,2022,Census_Villages.parquet
+Bhadradri Kothagudem,Khammam,,,2022,Census_Villages.parquet
+Ganjam,Ganjam (OD),,,2022,Census_Villages.parquet
+Ganjam (OD),Ganjam (OD),,,2022,Census_Villages.parquet
+Koraput,Koraput (OD),,,2022,Census_Villages.parquet
+Koraput (OD),Koraput (OD),,,2022,Census_Villages.parquet
+Malkangiri,Malkangiri (OD),,,2022,Census_Villages.parquet
+Malkangiri (OD),Malkangiri (OD),,,2022,Census_Villages.parquet
+Rayagada (OD),Rayagada (OD),,,2022,Census_Villages.parquet
+Rayagada,Rayagada (OD),,,2022,Census_Villages.parquet
+Yanam (PY),Puducherry (PY),,,2022,Census_Villages.parquet
+Puducherry (PY),Puducherry (PY),,,2022,Census_Villages.parquet
+Yanam,Puducherry (PY),,,2022,Census_Villages.parquet

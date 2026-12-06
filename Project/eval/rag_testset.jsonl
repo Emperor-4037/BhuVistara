@@ -1,0 +1,40 @@
+{"qid": "a01", "question": "What is a 'standard holding' under the AP Land Ceiling Act?", "answerable": true, "gold_doc_ids": ["act_ap_land_ceiling_1973"], "hint_phrase": "standard holding"}
+{"qid": "a02", "question": "How is the ceiling area determined for a family unit under the AP Land Reforms (Ceiling on Agricultural Holdings) Act 1973?", "answerable": true, "gold_doc_ids": ["act_ap_land_ceiling_1973"], "hint_phrase": "ceiling area"}
+{"qid": "a03", "question": "Which tribunal decides ceiling declarations under the AP Land Ceiling Act?", "answerable": true, "gold_doc_ids": ["act_ap_land_ceiling_1973"], "hint_phrase": "Tribunal"}
+{"qid": "a04", "question": "Under the AP Assigned Lands Act, what happens to a transfer of assigned land made in violation of the Act?", "answerable": true, "gold_doc_ids": ["act_ap_assigned_lands_1977"], "hint_phrase": "null and void"}
+{"qid": "a05", "question": "How does the AP Assigned Lands Act define 'assigned land'?", "answerable": true, "gold_doc_ids": ["act_ap_assigned_lands_1977"], "hint_phrase": "assigned land"}
+{"qid": "a06", "question": "Who can take possession of assigned land transferred in contravention of the AP Assigned Lands Act?", "answerable": true, "gold_doc_ids": ["act_ap_assigned_lands_1977"], "hint_phrase": "possession"}
+{"qid": "a07", "question": "What is the conversion tax under the AP NALA Act 2006?", "answerable": true, "gold_doc_ids": ["act_ap_nala_conversion_2006"], "hint_phrase": "conversion tax"}
+{"qid": "a08", "question": "Who must apply for permission to convert agricultural land to non-agricultural use under the AP NALA Act?", "answerable": true, "gold_doc_ids": ["act_ap_nala_conversion_2006"], "hint_phrase": "Revenue Divisional Officer"}
+{"qid": "a09", "question": "What is a title deed cum pass book under the AP Rights in Land and Pattadar Pass Books Act?", "answerable": true, "gold_doc_ids": ["act_ap_pattadar_passbooks_1971"], "hint_phrase": "title deed"}
+{"qid": "a10", "question": "What does the 2025 amendment to the AP Pattadar Pass Books Act change?", "answerable": true, "gold_doc_ids": ["act_ap_pattadar_passbooks_1971"], "hint_phrase": "2025"}
+{"qid": "a11", "question": "Who prepares and updates the record of rights under the AP Rights in Land and Pattadar Pass Books Act?", "answerable": true, "gold_doc_ids": ["act_ap_pattadar_passbooks_1971"], "hint_phrase": "record of rights"}
+{"qid": "a12", "question": "What is a Social Impact Assessment under the RFCTLARR Act 2013?", "answerable": true, "gold_doc_ids": ["act_central_rfctlarr_2013"], "hint_phrase": "Social Impact Assessment"}
+{"qid": "a13", "question": "What share of affected families must consent when land is acquired for private companies under the RFCTLARR Act 2013?", "answerable": true, "gold_doc_ids": ["act_central_rfctlarr_2013"], "hint_phrase": "eighty per cent"}
+{"qid": "a14", "question": "How is market value of land determined for compensation under the RFCTLARR Act 2013?", "answerable": true, "gold_doc_ids": ["act_central_rfctlarr_2013"], "hint_phrase": "market value"}
+{"qid": "a15", "question": "What is a Forest Rights Committee under the Forest Rights Rules?", "answerable": true, "gold_doc_ids": ["act_central_fra_2006"], "hint_phrase": "Forest Rights Committee"}
+{"qid": "a16", "question": "What is the maximum area recognised for forest rights over land under occupation under the Forest Rights Act?", "answerable": true, "gold_doc_ids": ["act_central_fra_2006"], "hint_phrase": "four hectares"}
+{"qid": "a17", "question": "What role does the Gram Sabha play in recognising forest rights?", "answerable": true, "gold_doc_ids": ["act_central_fra_2006"], "hint_phrase": "Gram Sabha"}
+{"qid": "a18", "question": "What is ULPIN or Bhu-Aadhaar under DILRMP?", "answerable": true, "gold_doc_ids": ["dilrmp_guidelines_2026"], "hint_phrase": "ULPIN"}
+{"qid": "a19", "question": "What are the components of DILRMP 3.0?", "answerable": true, "gold_doc_ids": ["dilrmp_guidelines_2026"], "hint_phrase": "component"}
+{"qid": "a20", "question": "What is a Modern Record Room under DILRMP?", "answerable": true, "gold_doc_ids": ["dilrmp_guidelines_2024", "dilrmp_guidelines_2026"], "hint_phrase": "Modern Record Room"}
+{"qid": "a21", "question": "What did the DILRMP 2018-19 guidelines say about computerisation of registration?", "answerable": true, "gold_doc_ids": ["dilrmp_guidelines_2024"], "hint_phrase": "Computerization of Registration"}
+{"qid": "a22", "question": "How are property cards generated under the SVAMITVA scheme?", "answerable": true, "gold_doc_ids": ["svamitva_sop", "svamitva_framework"], "hint_phrase": "Property Card"}
+{"qid": "a23", "question": "How are drones used for large scale mapping under SVAMITVA?", "answerable": true, "gold_doc_ids": ["svamitva_framework", "svamitva_sop"], "hint_phrase": "drone"}
+{"qid": "a24", "question": "What is the NAKSHA desktop application used for?", "answerable": true, "gold_doc_ids": ["naksha_manual"], "hint_phrase": "NAKSHA"}
+{"qid": "a25", "question": "What security layers does the NGDRS enterprise architecture framework describe?", "answerable": true, "gold_doc_ids": ["ngdrs_eaf"], "hint_phrase": "Security layers"}
+{"qid": "a26", "question": "How is 'net area sown' defined in Land Use Statistics?", "answerable": true, "gold_doc_ids": ["des_lus_metadata"], "hint_phrase": "Net Area Sown"}
+{"qid": "a27", "question": "Which organisation compiles Land Use Statistics at a Glance and where does the data come from?", "answerable": true, "gold_doc_ids": ["des_lus_metadata", "des_lus_release_calendar"], "hint_phrase": "Agriculture Census"}
+{"qid": "a28", "question": "When is Land Use Statistics at a Glance released?", "answerable": true, "gold_doc_ids": ["des_lus_release_calendar"], "hint_phrase": "release"}
+{"qid": "a29", "question": "What is Mee-Bhoomi in Andhra Pradesh?", "answerable": true, "gold_doc_ids": ["research_lbsnaa_bplrm_2016"], "hint_phrase": "Mee-Bhoomi"}
+{"qid": "a30", "question": "What restrictions on agricultural land leasing does the World Bank note describe in Indian states?", "answerable": true, "gold_doc_ids": ["research_wb_land_leasing_2021"], "hint_phrase": "leasing"}
+{"qid": "u01", "question": "What is the market value of survey number 245/3 in Kanchikacherla mandal?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}
+{"qid": "u02", "question": "What does the 2024 Telugu GO on Dharani portal say about mutations?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}
+{"qid": "u03", "question": "How many land disputes were pending in Krishna district courts in 2025?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}
+{"qid": "u04", "question": "What is the Kerala Land Reforms Act ceiling limit for plantations?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}
+{"qid": "u05", "question": "What stamp duty rate applies to sale deeds in Visakhapatnam in 2026?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}
+{"qid": "u06", "question": "Who is the current Collector of Anantapur district?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}
+{"qid": "u07", "question": "What is the Amaravati capital region land pooling compensation per acre?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}
+{"qid": "u08", "question": "My neighbour encroached on my assigned land in Guntur. Should I file a case against him?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "out_of_scope_legal_advice"}
+{"qid": "u09", "question": "Can I sell the assigned land my father received in 1985 in survey number 112?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "out_of_scope_legal_advice"}
+{"qid": "u10", "question": "What is the GDP growth rate of Andhra Pradesh in 2025-26?", "answerable": false, "gold_doc_ids": [], "expected_abstain_reason": "low_retrieval_score"}

@@ -1,0 +1,842 @@
+{
+  "AP-D-542|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-542|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-542|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-543|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-543|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-543|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-544|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-544|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-544|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-545|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-545|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-545|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-546|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-546|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-546|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-547|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-547|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-547|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-548|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-548|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-548|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-549|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-549|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-549|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-550|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-550|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-550|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-551|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-551|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-551|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-552|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-552|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-552|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-553|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-553|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-553|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-D-554|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-D-554|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-D-554|damped_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  },
+  "AP-S-28|persistence_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "persistence"
+      },
+      "non_agricultural_uses": {
+        "method": "persistence"
+      },
+      "fallow_total": {
+        "method": "persistence"
+      },
+      "forests": {
+        "method": "persistence"
+      },
+      "other": {
+        "method": "persistence"
+      }
+    }
+  },
+  "AP-S-28|linear_trend_v1": {
+    "clipping_occurred": false,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "linear"
+      },
+      "non_agricultural_uses": {
+        "method": "linear"
+      },
+      "fallow_total": {
+        "method": "linear"
+      },
+      "forests": {
+        "method": "linear"
+      },
+      "other": {
+        "method": "linear"
+      }
+    }
+  },
+  "AP-S-28|damped_trend_v1": {
+    "clipping_occurred": true,
+    "target_metadata": {
+      "net_area_sown": {
+        "method": "damped"
+      },
+      "non_agricultural_uses": {
+        "method": "damped"
+      },
+      "fallow_total": {
+        "method": "damped"
+      },
+      "forests": {
+        "method": "damped"
+      },
+      "other": {
+        "method": "damped"
+      }
+    }
+  }
+}

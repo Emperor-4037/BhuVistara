@@ -1,0 +1,18 @@
+[
+  {
+    "model_id": "persistence_v1",
+    "name": "Persistence",
+    "target_classes": [
+      "net_area_sown",
+      "non_agricultural_uses",
+      "fallow_total",
+      "forests",
+      "other"
+    ],
+    "train_start": 2014,
+    "train_end": 2021,
+    "max_horizon": 2030,
+    "beats_baseline": false,
+    "model_card_url": "docs/model_card_c5.md"
+  }
+]

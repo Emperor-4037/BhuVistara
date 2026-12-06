@@ -1,0 +1,127 @@
+sources:
+- source_id: des_ndap
+  name: Nine-fold land use statistics
+  publisher: Directorate of Economics and Statistics / NDAP
+  homepage_url: https://desagri.gov.in/
+  licence: to-verify
+  access_conditions: public download
+  notes: land use, not land cover
+- source_id: dilrmp_mis
+  name: DILRMP MIS snapshot
+  publisher: Department of Land Resources
+  homepage_url: https://dilrmp.gov.in/
+  licence: to-verify
+  access_conditions: public dashboard
+  notes: as_of uses retrieval date where publication date is absent
+- source_id: census_2011
+  name: Census 2011 district aggregates
+  publisher: Office of the Registrar General & Census Commissioner
+  homepage_url: https://censusindia.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: district context only
+- source_id: imd
+  name: IMD rainfall normals
+  publisher: India Meteorological Department
+  homepage_url: https://mausam.imd.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: confounder context only
+- source_id: ogd_india
+  name: Open Government Data Platform India
+  publisher: Government of India
+  homepage_url: https://data.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: wasteland aggregate
+- source_id: nrsc_bhuvan
+  name: NRSC Bhuvan layer catalogue
+  publisher: ISRO/NRSC
+  homepage_url: https://bhuvan.nrsc.gov.in/
+  licence: nrsc-terms
+  access_conditions: online view only
+  notes: no tile redistribution
+- source_id: india_code
+  name: India Code
+  publisher: Government of India
+  homepage_url: https://www.indiacode.nic.in/
+  licence: public-statute
+  access_conditions: public
+  notes: statute metadata
+- source_id: user_upload
+  name: User upload
+  publisher: Uploader
+  homepage_url: ''
+  licence: uploader-supplied
+  access_conditions: local demo only
+  notes: PII scanned
+- source_id: latestlaws
+  name: LatestLaws
+  publisher: LatestLaws
+  homepage_url: https://www.latestlaws.com/
+  licence: public-statute
+  access_conditions: public
+  notes: corpus document source
+- source_id: prs
+  name: PRS Legislative Research
+  publisher: PRS
+  homepage_url: https://prsindia.org/
+  licence: public-statute
+  access_conditions: public
+  notes: corpus document source
+- source_id: mota
+  name: Ministry of Tribal Affairs
+  publisher: Government of India
+  homepage_url: https://tribal.nic.in/
+  licence: public-statute
+  access_conditions: public
+  notes: corpus document source
+- source_id: dolr
+  name: Department of Land Resources
+  publisher: Ministry of Rural Development
+  homepage_url: https://dolr.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: corpus document source
+- source_id: mopr
+  name: Ministry of Panchayati Raj
+  publisher: Government of India
+  homepage_url: https://panchayat.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: corpus document source
+- source_id: dolr_ngdrs
+  name: NGDRS / NIC
+  publisher: Department of Land Resources
+  homepage_url: https://ngdrs.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: corpus document source
+- source_id: lbsnaa
+  name: LBSNAA Centre for Rural Studies
+  publisher: LBSNAA
+  homepage_url: https://www.lbsnaa.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: corpus document source
+- source_id: worldbank
+  name: World Bank
+  publisher: World Bank
+  homepage_url: https://www.worldbank.org/
+  licence: to-verify
+  access_conditions: public
+  notes: corpus document source
+- source_id: team
+  name: Capstone team review
+  publisher: Capstone team
+  homepage_url: ''
+  licence: team-own
+  access_conditions: public
+  notes: corpus document source
+- source_id: odisha
+  name: Government of Odisha
+  publisher: Government of Odisha
+  homepage_url: https://odisha.gov.in/
+  licence: to-verify
+  access_conditions: public
+  notes: corpus document source

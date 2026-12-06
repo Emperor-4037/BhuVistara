@@ -1,6 +1,6 @@
 # BhuVistara Prototype: Design Package
 
-Design and team split for the capstone prototype "National Digital Platform for Research, Policy Innovation and Evidence-Based Land Governance" (SIH26019, Andhra Pradesh). This package contains **no application code**. Prepared 3 Dec 2026.
+Design and team split for the capstone prototype "National Digital Platform for Research, Policy Innovation and Evidence-Based Land Governance" (SIH26019, Andhra Pradesh). Prepared 3 Dec 2026. Prototype code for C1 (repository), C2 (RAG search) and C5 (projection) now lives in [`Project/`](Project/AGENTS.md) (run and test commands in `Project/AGENTS.md`); C3, C4 and the frontend are not implemented yet.
 
 ## File guide
 
@@ -12,7 +12,7 @@ Design and team split for the capstone prototype "National Digital Platform for 
 | [`docs/team/person_2.md`](docs/team/person_2.md) | Srujana: C3 governance dashboard, tabular data |
 | [`docs/team/person_3.md`](docs/team/person_3.md) | Alekhya: C4 GIS map, crosswalk, agreement metrics |
 | [`docs/team/person_4.md`](docs/team/person_4.md) | Gowthami: C5 projection, Projection page, PWA |
-| [`docs/team/person_5.md`](docs/team/person_5.md) | Vasu: C2 RAG search, Python AI service shell |
+| [`docs/team/person_5.md`](docs/team/person_5.md) | Vasu: C2 RAG search (`routers/search.py`, `services/rag/`) |
 | [`docs/team/person_6.md`](docs/team/person_6.md) | Sawan: C1 repository, documents, LULC ingestion, PII gate |
 | [`docs/team_overview.md`](docs/team_overview.md) | Team table, dependency diagram, repo structure, branch rules, single run command, integration checklist, demo script |
 | [`README.md`](README.md) | This file |

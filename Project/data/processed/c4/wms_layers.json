@@ -1,0 +1,82 @@
+[
+  {
+    "layer_id": "bhuvan_ap_lulc50k_0506",
+    "title": "AP LULC 1:50,000 (2005-06)",
+    "wms_url": "https://bhuvan-vec2.nrsc.gov.in/bhuvan/lulc/wms",
+    "wms_layer": "AP_LULC50K_0506",
+    "epoch": "2005-06",
+    "kind": "land_cover",
+    "bbox": [
+      76.761,
+      12.624,
+      84.765,
+      19.917
+    ],
+    "attribution": "NRSC/ISRO Bhuvan",
+    "access_note": "online view only; conditions depend on the dataset"
+  },
+  {
+    "layer_id": "bhuvan_ap_lulc50k_1112",
+    "title": "AP LULC 1:50,000 (2011-12)",
+    "wms_url": "https://bhuvan-vec2.nrsc.gov.in/bhuvan/lulc/wms",
+    "wms_layer": "AP_LULC50K_1112",
+    "epoch": "2011-12",
+    "kind": "land_cover",
+    "bbox": [
+      76.761,
+      12.624,
+      84.765,
+      19.917
+    ],
+    "attribution": "NRSC/ISRO Bhuvan",
+    "access_note": "online view only; conditions depend on the dataset"
+  },
+  {
+    "layer_id": "bhuvan_ap_lulc50k_1516",
+    "title": "AP LULC 1:50,000 (2015-16)",
+    "wms_url": "https://bhuvan-vec2.nrsc.gov.in/bhuvan/lulc/wms",
+    "wms_layer": "AP_LULC50K_1516",
+    "epoch": "2015-16",
+    "kind": "land_cover",
+    "bbox": [
+      76.76079157000004,
+      12.622316237000064,
+      84.76859409400004,
+      19.165628608000077
+    ],
+    "attribution": "NRSC/ISRO Bhuvan",
+    "access_note": "online view only; conditions depend on the dataset"
+  },
+  {
+    "layer_id": "bhuvan_ap_wl50k_0809",
+    "title": "AP wasteland 1:50,000 (2008-09)",
+    "wms_url": "https://bhuvan-vec2.nrsc.gov.in/bhuvan/wasteland/wms",
+    "wms_layer": "AP_WL50K_0809",
+    "epoch": "2008-09",
+    "kind": "wasteland",
+    "bbox": [
+      76.761,
+      12.622,
+      84.769,
+      19.916
+    ],
+    "attribution": "NRSC/ISRO Bhuvan",
+    "access_note": "online view only; conditions depend on the dataset"
+  },
+  {
+    "layer_id": "bhuvan_ap_wl50k_1516",
+    "title": "AP wasteland 1:50,000 (2015-16)",
+    "wms_url": "https://bhuvan-vec2.nrsc.gov.in/bhuvan/wasteland/wms",
+    "wms_layer": "AP_WL50K_1516",
+    "epoch": "2015-16",
+    "kind": "wasteland",
+    "bbox": [
+      76.76060365200004,
+      12.623726111000053,
+      84.76464641500006,
+      19.165657512000053
+    ],
+    "attribution": "NRSC/ISRO Bhuvan",
+    "access_note": "online view only; conditions depend on the dataset"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "run_id": "r_baseline_ap_s_28",
+    "model_id": "selected_per_target",
+    "scenario": null,
+    "horizon_end": 2030,
+    "created_at": "seed"
+  },
+  {
+    "run_id": "r_baseline_ap_d_547",
+    "model_id": "selected_per_target",
+    "scenario": null,
+    "horizon_end": 2030,
+    "created_at": "seed"
+  },
+  {
+    "run_id": "r_baseline_ap_d_544",
+    "model_id": "selected_per_target",
+    "scenario": null,
+    "horizon_end": 2030,
+    "created_at": "seed"
+  },
+  {
+    "run_id": "r_baseline_ap_d_553",
+    "model_id": "selected_per_target",
+    "scenario": null,
+    "horizon_end": 2030,
+    "created_at": "seed"
+  },
+  {
+    "run_id": "r_baseline_ap_d_545",
+    "model_id": "selected_per_target",
+    "scenario": null,
+    "horizon_end": 2030,
+    "created_at": "seed"
+  }
+]

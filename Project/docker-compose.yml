@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: bhuvistara
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d bhuvistara"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Schema-of-record database for the production design. This file-backed prototype does not use it at runtime.
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile.seed
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      HF_HOME: /hf-cache
+    volumes:
+      - ./Datasets:/app/Datasets:ro
+      - ../Research_paper:/Research_paper:ro
+      - ./data/processed:/app/data/processed
+      - ./storage:/app/storage
+      - hf_cache:/hf-cache
+    depends_on:
+      qdrant:
+        condition: service_started
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      LLM_PROVIDER: extractive
+      HF_HOME: /hf-cache
+    ports: ["8000:8000"]
+    volumes:
+      - ./data/processed:/app/data/processed
+      - ./storage:/app/storage
+      - hf_cache:/hf-cache
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_started
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      API_BASE: http://api:8000
+    ports: ["3000:3000"]
+    depends_on:
+      api:
+        condition: service_started
+volumes:
+  qdrant_data:
+  hf_cache:

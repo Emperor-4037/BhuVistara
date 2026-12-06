@@ -1,0 +1,416 @@
+files:
+- dataset_id: ds_ap_nine_fold_lus_clean
+  path: Datasets_Separated/01_AP_Nine_Fold_LUS/ap_nine_fold_lus_clean.csv
+  as_of_date: '2023-06-30'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  - C5
+  kind: file
+- dataset_id: ds_india_nine_fold_lus_1998_2023
+  path: Datasets_Separated/01_AP_Nine_Fold_LUS/india_nine_fold_lus_1998_2023.csv
+  as_of_date: '2023-06-30'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  kind: file
+- dataset_id: ds_dilrmp_aadhaar_2022
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_aadhaar_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_ercms_2022
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_ercms_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_maps_2022
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_maps_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_mrr_2022
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_mrr_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_ror_2022_csv
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_ror_2022.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_ror_2022_xlsx
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_ror_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_sro_2022
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_sro_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_survey_2022
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_survey_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_ulpin_2022
+  path: Datasets_Separated/01_Checklist_Aligned_2022/dilrmp_ulpin_2022.xlsx
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_dilrmp_state_dashboard_snapshot
+  path: Raw_Datasets/01_Checklist_Aligned_2022/dilrmp_state_dashboard_snapshot.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_ap_wasteland_area_districts
+  path: Raw_Datasets/02_AP_Cleaned_Tabular/ap_wasteland_area_districts.csv
+  as_of_date: '2009-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_ap_census_2011_districts
+  path: Raw_Datasets/02_AP_Cleaned_Tabular/ap_census_2011_districts.csv
+  as_of_date: '2011-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_ap_rainfall_normals
+  path: Raw_Datasets/02_AP_Cleaned_Tabular/ap_rainfall_normals.csv
+  as_of_date: '2020-12-31'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_ap_districts_13_2011_geojson
+  path: Datasets_Separated/03_AP_Boundaries/ap_districts_13_2011.geojson
+  as_of_date: '2011-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_ap_districts_13_2011_parquet
+  path: Datasets_Separated/03_AP_Boundaries/ap_districts_13_2011.parquet
+  as_of_date: '2011-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_ap_districts_2011
+  path: Datasets_Separated/03_AP_Boundaries/ap_districts_2011.parquet
+  as_of_date: '2011-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_ap_mandals_2011
+  path: Datasets_Separated/03_AP_Boundaries/ap_mandals_2011.parquet
+  as_of_date: '2011-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_districts_2011
+  path: Datasets_Separated/01_Checklist_Aligned_2022/boundaries/Districts_2011.parquet
+  as_of_date: '2011-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_states_2011
+  path: Datasets_Separated/01_Checklist_Aligned_2022/boundaries/States_2011.parquet
+  as_of_date: '2011-03-31'
+  as_of_basis: reference_period
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_05_district_name_harmonization
+  path: dataset_evaluation/05_district_name_harmonization.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  - C4
+  - C5
+  kind: file
+- dataset_id: ds_06_taxonomy_mapping
+  path: dataset_evaluation/06_taxonomy_mapping.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_bhuvan_layers_catalog
+  path: Datasets_Separated/02_Extra_Research_Datasets/bhuvan/bhuvan_layers_catalog.csv
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C4
+  kind: file
+- dataset_id: ds_fig1_data
+  path: ../../Research_paper/paper/figures/fig1_data.csv
+  as_of_date: '2026-11-20'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: ds_authors_calculations
+  path: ../../Research_paper/paper/figures/authors_calculations.csv
+  as_of_date: '2026-12-03'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C3
+  kind: file
+- dataset_id: act_ap_land_ceiling_1973
+  path: Datasets_Separated/04_Legal_Policy_and_Research_PDFs/act_ap_land_ceiling_1973.pdf
+  as_of_date: '1973-12-31'
+  as_of_basis: published
+  licence: public-statute
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: act_ap_assigned_lands_1977
+  path: Raw_Datasets/04_Legal_Policy_and_Research_PDFs/act_ap_assigned_lands_1977.pdf
+  as_of_date: '1977-12-31'
+  as_of_basis: published
+  licence: public-statute
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: act_ap_nala_conversion_2006
+  path: Raw_Datasets/04_Legal_Policy_and_Research_PDFs/act_ap_nala_conversion_2006.pdf
+  as_of_date: '2006-12-31'
+  as_of_basis: published
+  licence: public-statute
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: act_ap_pattadar_passbooks_1971
+  path: Raw_Datasets/04_Legal_Policy_and_Research_PDFs/act_ap_pattadar_passbooks_1971.pdf
+  as_of_date: '1971-12-31'
+  as_of_basis: published
+  licence: public-statute
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: act_central_rfctlarr_2013
+  path: Datasets_Separated/04_Legal_Policy_and_Research_PDFs/act_central_rfctlarr_2013_searchable.pdf
+  as_of_date: '2013-12-31'
+  as_of_basis: published
+  licence: public-statute
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: act_central_fra_2006
+  path: Datasets_Separated/01_Checklist_Aligned_2022/legal_pdfs/act_central_fra_2006_and_rules.pdf
+  as_of_date: '2006-12-31'
+  as_of_basis: published
+  licence: public-statute
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: dilrmp_guidelines_2026
+  path: Datasets_Separated/01_Checklist_Aligned_2022/legal_pdfs/dilrmp_3_operational_guidelines_2026.pdf
+  as_of_date: '2026-12-31'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: dilrmp_guidelines_2024
+  path: Datasets_Separated/01_Checklist_Aligned_2022/legal_pdfs/dilrmp_operational_guidelines_2024.pdf
+  as_of_date: '2018-12-31'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: svamitva_sop
+  path: Datasets_Separated/01_Checklist_Aligned_2022/legal_pdfs/svamitva_sop_english.pdf
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: svamitva_framework
+  path: Datasets_Separated/01_Checklist_Aligned_2022/legal_pdfs/svamitva_sop_framework.pdf
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: naksha_manual
+  path: Datasets_Separated/01_Checklist_Aligned_2022/legal_pdfs/naksha_desktop_user_manual.pdf
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: ngdrs_eaf
+  path: Datasets_Separated/02_Extra_Research_Datasets/documents/document_registration_system_enterprise_architecture_framework.pdf
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: des_lus_metadata
+  path: Datasets_Separated/02_Extra_Research_Datasets/documents/Metadata-for-LUS.pdf
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: des_lus_release_calendar
+  path: Datasets_Separated/02_Extra_Research_Datasets/documents/Annual-Release-Calendar-ARC-of-LUS-.pdf
+  as_of_date: '2026-12-01'
+  as_of_basis: retrieved
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: research_lbsnaa_bplrm_2016
+  path: Datasets_Separated/04_Legal_Policy_and_Research_PDFs/research_lbsnaa_bplrm_2016.pdf
+  as_of_date: '2016-12-31'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: research_wb_land_leasing_2021
+  path: Datasets_Separated/04_Legal_Policy_and_Research_PDFs/research_wb_lgaf_india_2022.pdf
+  as_of_date: '2021-12-31'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: review_bhuvistara_2026
+  path: ../../Research_paper/paper/main.pdf
+  as_of_date: '2026-12-31'
+  as_of_basis: published
+  licence: team-own
+  component_tags:
+  - C1
+  - C2
+  kind: document
+- dataset_id: bill_od_rfctlarr_amendment_2023
+  path: Datasets_Separated/01_Checklist_Aligned_2022/legal_pdfs/act_od_rfctlarr_amendment_bill_2023.pdf
+  as_of_date: '2023-12-31'
+  as_of_basis: published
+  licence: to-verify
+  component_tags:
+  - C1
+  - C2
+  kind: document
+exclusions:
+- path: Raw_Datasets/02_Extra_Research_Datasets/ogd/ogd_file_035955c9-c980-419f-bb33-692fb6a73350.csv
+  reason: OGD Water Bodies RESTRICTED-PII
+- path: Raw_Datasets/02_Extra_Research_Datasets/ogd/ogd_file_2e949e93-5f18-443e-88c5-5ef8f4d747d6.csv
+  reason: OGD Water Bodies RESTRICTED-PII
+- path: Raw_Datasets/02_Extra_Research_Datasets/ogd/ogd_file_84df7f74-440e-49e0-a0d9-e69e30ef995f.csv
+  reason: OGD Water Bodies RESTRICTED-PII
+- path: Raw_Datasets/02_Extra_Research_Datasets/ogd/ogd_file_c2a96c7c-f6ad-4a47-9408-5730876f3fbe.csv
+  reason: OGD Water Bodies RESTRICTED-PII
+- path: Raw_Datasets/**/njdg_district_civil_pendency.csv
+  reason: downloaded file is an HTML 404 page
+- path: '**/lus_state_2022.xls*'
+  reason: rejected source extract
+- path: Raw_Datasets/04_Legal_Policy_and_Research_PDFs/*duplicate sha256 copies*
+  reason: deduplicated in favour of Datasets_Separated where available
+- path: Raw_Datasets/05_DILRMP_and_NGDRS_Reference/*duplicate sha256 copies*
+  reason: deduplicated in favour of 01_Checklist_Aligned_2022

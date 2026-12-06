@@ -1,0 +1,51 @@
+{
+  "selection": {
+    "net_area_sown": "persistence_v1",
+    "non_agricultural_uses": "persistence_v1",
+    "fallow_total": "persistence_v1",
+    "forests": "persistence_v1",
+    "other": "persistence_v1"
+  },
+  "detail": [
+    {
+      "target_class": "net_area_sown",
+      "selected_model": "persistence_v1",
+      "mean_mae": 0.02015211555193357,
+      "persistence_mae": 0.02015211555193357,
+      "beats_baseline": false,
+      "note": "persistence retained because no candidate beat the baseline"
+    },
+    {
+      "target_class": "non_agricultural_uses",
+      "selected_model": "persistence_v1",
+      "mean_mae": 0.0022739085033578873,
+      "persistence_mae": 0.0022739085033578873,
+      "beats_baseline": false,
+      "note": "persistence retained because no candidate beat the baseline"
+    },
+    {
+      "target_class": "fallow_total",
+      "selected_model": "persistence_v1",
+      "mean_mae": 0.01797242260794182,
+      "persistence_mae": 0.01797242260794182,
+      "beats_baseline": false,
+      "note": "persistence retained because no candidate beat the baseline"
+    },
+    {
+      "target_class": "forests",
+      "selected_model": "persistence_v1",
+      "mean_mae": 0.0013151111650539736,
+      "persistence_mae": 0.0013151111650539736,
+      "beats_baseline": false,
+      "note": "persistence retained because no candidate beat the baseline"
+    },
+    {
+      "target_class": "other",
+      "selected_model": "persistence_v1",
+      "mean_mae": 0.00146813677913287,
+      "persistence_mae": 0.00146813677913287,
+      "beats_baseline": false,
+      "note": "persistence retained because no candidate beat the baseline"
+    }
+  ]
+}

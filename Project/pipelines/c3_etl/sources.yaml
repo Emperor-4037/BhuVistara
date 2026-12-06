@@ -1,0 +1,19 @@
+sources:
+- source_id: des_ndap
+  publisher: Directorate of Economics and Statistics / NDAP
+  licence: to-verify
+- source_id: dilrmp_mis
+  publisher: Department of Land Resources MIS
+  licence: to-verify
+- source_id: census_2011
+  publisher: Office of the Registrar General & Census Commissioner
+  licence: to-verify
+- source_id: imd
+  publisher: India Meteorological Department
+  licence: to-verify
+- source_id: ogd_india
+  publisher: Open Government Data Platform India
+  licence: to-verify
+- source_id: team
+  publisher: BhuVistara capstone team calculations
+  licence: team-own

@@ -1,0 +1,36 @@
+product,product_class,product_class_label,harmonised_class,relation,notes
+esri_io_lulc_v02,1,water,water,exact,Land cover.
+esri_io_lulc_v02,2,trees,trees,exact,Land cover.
+esri_io_lulc_v02,4,flooded_vegetation,rangeland_other,partial,"Seasonal vegetation, no exact DES class."
+esri_io_lulc_v02,5,crops,crops,exact,Land cover.
+esri_io_lulc_v02,7,built,built,exact,Land cover.
+esri_io_lulc_v02,8,bare,bare,exact,Land cover.
+esri_io_lulc_v02,9,snow_ice,bare,partial,Rare in AP; not equivalent to barren land use.
+esri_io_lulc_v02,10,clouds,,none,Excluded/no observation.
+esri_io_lulc_v02,11,rangeland,rangeland_other,exact,Land cover.
+esa_worldcover_v200,10,tree,trees,exact,Land cover.
+esa_worldcover_v200,20,shrubland,rangeland_other,partial,Mixed natural vegetation.
+esa_worldcover_v200,30,grassland,rangeland_other,partial,Natural grass does not equal pasture land use.
+esa_worldcover_v200,40,cropland,crops,exact,Land cover.
+esa_worldcover_v200,50,built,built,exact,Land cover.
+esa_worldcover_v200,60,bare_sparse,bare,exact,Land cover.
+esa_worldcover_v200,70,snow_ice,bare,partial,Rare in AP.
+esa_worldcover_v200,80,water,water,exact,Land cover.
+esa_worldcover_v200,90,herbaceous_wetland,rangeland_other,partial,Wetland vegetation.
+esa_worldcover_v200,95,mangroves,trees,partial,Woody wetland subset.
+esa_worldcover_v200,100,moss_lichen,rangeland_other,partial,Natural cover.
+des_nine_fold_land_use,forests,forests,trees,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+des_nine_fold_land_use,non_agricultural_uses,non_agricultural_uses,built,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+des_nine_fold_land_use,net_area_sown,net_area_sown,crops,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+des_nine_fold_land_use,fallow_total,fallow_total,crops,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+des_nine_fold_land_use,barren_unculturable,barren_unculturable,bare,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+des_nine_fold_land_use,permanent_pasture_grazing,permanent_pasture_grazing,rangeland_other,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+des_nine_fold_land_use,culturable_waste,culturable_waste,rangeland_other,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+des_nine_fold_land_use,misc_tree_crops_groves,misc_tree_crops_groves,trees,partial,DES is land use/legal-administrative classification; satellite products are land cover. Relation is conceptual and partial.
+bhuvan_lulc50k_theme,Forest classes,Forest classes,trees,partial,Bhuvan theme mapped from 06_taxonomy_mapping.csv; land cover/use relation remains partial.
+bhuvan_lulc50k_theme,Built-up/NUIS,Built-up/NUIS,built,partial,Bhuvan theme mapped from 06_taxonomy_mapping.csv; land cover/use relation remains partial.
+bhuvan_lulc50k_theme,Wasteland/barren,Wasteland/barren,bare,partial,Bhuvan theme mapped from 06_taxonomy_mapping.csv; land cover/use relation remains partial.
+bhuvan_lulc50k_theme,Grass/Grazing,Grass/Grazing,rangeland_other,partial,Bhuvan theme mapped from 06_taxonomy_mapping.csv; land cover/use relation remains partial.
+bhuvan_lulc50k_theme,Orchards,Orchards,trees,partial,Bhuvan theme mapped from 06_taxonomy_mapping.csv; land cover/use relation remains partial.
+bhuvan_lulc50k_theme,Fallow,Fallow,crops,partial,Bhuvan theme mapped from 06_taxonomy_mapping.csv; land cover/use relation remains partial.
+bhuvan_lulc50k_theme,Cropland,Cropland,crops,partial,Bhuvan theme mapped from 06_taxonomy_mapping.csv; land cover/use relation remains partial.

@@ -1,0 +1,154 @@
+[
+  {
+    "geo_id": "AP-D-544",
+    "product_a": "esri_io_lulc_v02",
+    "product_b": "esa_worldcover_v200",
+    "year": 2021,
+    "n_samples": 1200,
+    "sampling_design": "stratified random by product_a class",
+    "overall_agreement": 0.6279869483910657,
+    "quantity_disagreement": 0.20751898430753818,
+    "allocation_disagreement": 0.1644940673013961,
+    "per_class": {
+      "bare": {
+        "user_agreement": 0.704,
+        "producer_agreement": 0.1389942793408502
+      },
+      "built": {
+        "user_agreement": 0.44973544973544977,
+        "producer_agreement": 0.9367816456805752
+      },
+      "crops": {
+        "user_agreement": 0.5373831775700935,
+        "producer_agreement": 0.6653759267827238
+      },
+      "rangeland_other": {
+        "user_agreement": 0.42920353982300885,
+        "producer_agreement": 0.5020639534903477
+      },
+      "trees": {
+        "user_agreement": 0.9631147540983607,
+        "producer_agreement": 0.5118333330289535
+      },
+      "water": {
+        "user_agreement": 0.7574257425742574,
+        "producer_agreement": 0.9334618773226822
+      }
+    },
+    "reference_is_ground_truth": false
+  },
+  {
+    "geo_id": "AP-D-545",
+    "product_a": "esri_io_lulc_v02",
+    "product_b": "esa_worldcover_v200",
+    "year": 2021,
+    "n_samples": 1200,
+    "sampling_design": "stratified random by product_a class",
+    "overall_agreement": 0.600923362307976,
+    "quantity_disagreement": 0.24182900486511308,
+    "allocation_disagreement": 0.15724763282691087,
+    "per_class": {
+      "bare": {
+        "user_agreement": 0.7484662576687117,
+        "producer_agreement": 0.8502690204686683
+      },
+      "built": {
+        "user_agreement": 0.42500000000000004,
+        "producer_agreement": 1.0
+      },
+      "crops": {
+        "user_agreement": 0.7222222222222222,
+        "producer_agreement": 0.6186934967210375
+      },
+      "rangeland_other": {
+        "user_agreement": 0.1767955801104972,
+        "producer_agreement": 0.3879814845592868
+      },
+      "trees": {
+        "user_agreement": 0.9663865546218486,
+        "producer_agreement": 0.3988609414902213
+      },
+      "water": {
+        "user_agreement": 0.6785714285714287,
+        "producer_agreement": 0.6688087758168471
+      }
+    },
+    "reference_is_ground_truth": false
+  },
+  {
+    "geo_id": "AP-D-547",
+    "product_a": "esri_io_lulc_v02",
+    "product_b": "esa_worldcover_v200",
+    "year": 2021,
+    "n_samples": 1200,
+    "sampling_design": "stratified random by product_a class",
+    "overall_agreement": 0.6205408581697269,
+    "quantity_disagreement": 0.25208468924388056,
+    "allocation_disagreement": 0.12737445258639252,
+    "per_class": {
+      "bare": {
+        "user_agreement": 0.7478260869565218,
+        "producer_agreement": 0.036122918650141715
+      },
+      "built": {
+        "user_agreement": 0.4556962025316456,
+        "producer_agreement": 0.9915335976851356
+      },
+      "crops": {
+        "user_agreement": 0.752851711026616,
+        "producer_agreement": 0.6174012284523782
+      },
+      "rangeland_other": {
+        "user_agreement": 0.2949308755760369,
+        "producer_agreement": 0.4897018374291403
+      },
+      "trees": {
+        "user_agreement": 0.9789473684210526,
+        "producer_agreement": 0.5449567606778903
+      },
+      "water": {
+        "user_agreement": 0.6186770428015563,
+        "producer_agreement": 0.9171670842649865
+      }
+    },
+    "reference_is_ground_truth": false
+  },
+  {
+    "geo_id": "AP-D-553",
+    "product_a": "esri_io_lulc_v02",
+    "product_b": "esa_worldcover_v200",
+    "year": 2021,
+    "n_samples": 1157,
+    "sampling_design": "stratified random by product_a class",
+    "overall_agreement": 0.553501280269699,
+    "quantity_disagreement": 0.20820061351170116,
+    "allocation_disagreement": 0.23829810621859981,
+    "per_class": {
+      "bare": {
+        "user_agreement": 0.8152173913043479,
+        "producer_agreement": 0.01819793079376783
+      },
+      "built": {
+        "user_agreement": 0.4624277456647399,
+        "producer_agreement": 0.9768842965374387
+      },
+      "crops": {
+        "user_agreement": 0.7197231833910035,
+        "producer_agreement": 0.5097704782589968
+      },
+      "rangeland_other": {
+        "user_agreement": 0.4981949458483754,
+        "producer_agreement": 0.3922084017385641
+      },
+      "trees": {
+        "user_agreement": 0.4558823529411765,
+        "producer_agreement": 0.4206207529704695
+      },
+      "water": {
+        "user_agreement": 0.5789473684210525,
+        "producer_agreement": 0.9754061622061732
+      }
+    },
+    "reference_is_ground_truth": false
+  }
+]
